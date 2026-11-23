@@ -98,7 +98,7 @@ describe("modal de cadastro nos componentes do LAB", () => {
 
 	it("envia o cadastro diretamente para o webhook de criação de conta por formulário", () => {
 		const modal = component("LabSignupModal");
-		expect(SIGNUP_WEBHOOK_URL).toBe("https://webhook.douglasgaspar.com/webhook/criar-conta-lab-free");
+		expect(SIGNUP_WEBHOOK_URL).toBe("https://acre.apps.n8nitro.com/webhook/criar-conta-free");
 		expect(modal).toContain('action={SIGNUP_WEBHOOK_URL}');
 		expect(modal).toContain('method="POST"');
 		expect(modal).not.toContain('data-success-url');

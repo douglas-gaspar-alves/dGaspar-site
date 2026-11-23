@@ -6,7 +6,7 @@
 // recebendo o link por e-mail. Cadastro não autentica automaticamente.
 
 /** Webhook de entrada do cadastro gratuito no LAB. */
-export const SIGNUP_WEBHOOK_URL = "https://webhook.douglasgaspar.com/webhook/criar-conta-free";
+export const SIGNUP_WEBHOOK_URL = "https://acre.apps.n8nitro.com/webhook/criar-conta-free";
 
 /** Ponte same-origin: nenhuma credencial ou senha interna chega ao navegador. */
 export const SIGNUP_API_URL = "/api/lab/signup";
