@@ -20,6 +20,7 @@ import {
     data-lab-signup-form
     action={SIGNUP_WEBHOOK_URL}
     method="POST"
+    enctype="multipart/form-data"
     novalidate
   >
     <div class="lab-field">
@@ -34,6 +35,8 @@ import {
       <label for="lab-signup-email">Email</label>
       <input id="lab-signup-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required maxlength="254" aria-describedby="lab-signup-status" />
     </div>
+    <input type="hidden" name="first_name" />
+    <input type="hidden" name="last_name" />
     <label class="lab-signup-terms">
       <input type="checkbox" name="aceite_termos" required aria-describedby="lab-signup-status" />
       <span>Aceito os termos de uso do LAB.</span>

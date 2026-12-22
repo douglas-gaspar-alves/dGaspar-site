@@ -1,10 +1,10 @@
-// Modal do LAB: valida os campos e envia o lead por POST nativo ao webhook de criação de conta.
+// Modal do LAB: valida os campos e envia o cadastro por POST nativo
+// (multipart/form-data) ao webhook de entrada do FluentCommunity.
 // A máscara do WhatsApp mantém a apresentação atual; o campo enviado é telefone.
 
 import {
-	SIGNUP_MEMBER_URL,
-	SIGNUP_SUCCESS_URL,
 	signupValidationError,
+	splitName,
 } from "../lib/lab-signup";
 import { trackSignup } from "../lib/lab-signup-analytics";
 
@@ -30,15 +30,6 @@ function maskSignupPhone(value: string): string {
 		? `${subscriber.slice(0, firstGroupSize)}-${subscriber.slice(firstGroupSize)}`
 		: subscriber;
 	return `${countryCode}(${area}) ${number}`;
-}
-
-function signupOrigin(): string {
-	const pageUrl = new URL(window.location.href);
-	const utms = new URLSearchParams();
-	pageUrl.searchParams.forEach((value, key) => {
-		if (key.toLowerCase().startsWith("utm_")) utms.append(key, value);
-	});
-	return utms.toString() || pageUrl.href;
 }
 
 const phoneInput = form?.querySelector<HTMLInputElement>('[name="telefone"]');
@@ -124,46 +115,24 @@ form?.addEventListener("submit", (event) => {
 	void trackSignup("lab_signup_submit");
 	if (submitButton) submitButton.disabled = true;
 
-	const body = new URLSearchParams();
-	body.set("nome", input.nome.trim());
-	body.set("telefone", input.whatsapp);
-	body.set("email", input.email.trim().toLowerCase());
-	body.set("aceite_termos", String(input.aceitouTermos));
-	body.set("origem", signupOrigin());
+	// Campos do webhook do FluentCommunity: e-mail é o único obrigatório;
+	// first_name/last_name vêm do nome completo e não enviamos senha
+	// (a pessoa define a senha pelo "Perdeu a senha?" no primeiro acesso).
+	const { first_name, last_name } = splitName(input.nome);
+	const setField = (name: string, value: string) => {
+		const field = form.querySelector<HTMLInputElement>(`[name="${name}"]`);
+		if (field) field.value = value;
+	};
+	setField("first_name", first_name);
+	setField("last_name", last_name);
+	setField("email", input.email.trim().toLowerCase());
 
-	void fetch(form.action, {
-		method: "POST",
-		headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json" },
-		body,
-	}).then(async (response) => {
-		const result: unknown = await response.json().catch(() => null);
-		if (response.ok && isSignupComplete(result)) {
-			void trackSignup("lab_signup_complete");
-			window.location.assign(SIGNUP_SUCCESS_URL);
-			return;
-		}
-		if (isSignupEmailRegistered(result)) {
-			showStatus("Este e-mail já está registrado. Faça login no LAB:", "error", { href: SIGNUP_MEMBER_URL, label: "Acessar o login" });
-			return;
-		}
-		showStatus("Não foi possível concluir o cadastro. Recarregue a página e tente novamente.");
-	}).catch(() => {
-		showStatus("Não foi possível concluir o cadastro. Recarregue a página e tente novamente.");
-	}).finally(() => {
+	try {
+		HTMLFormElement.prototype.submit.call(form);
+	} catch {
 		sending = false;
 		form.removeAttribute("aria-busy");
 		if (submitButton) submitButton.disabled = false;
-	});
+		showStatus("Não conseguimos enviar seu cadastro. Recarregue a página e tente novamente.");
+	}
 });
-
-function isSignupComplete(data: unknown): boolean {
-	return typeof data === "object" && data !== null &&
-		(("resposta" in data && data.resposta === "ok") ||
-			("ok" in data && data.ok === true && "status" in data && data.status === "completed"));
-}
-
-function isSignupEmailRegistered(data: unknown): boolean {
-	return typeof data === "object" && data !== null &&
-		(("resposta" in data && data.resposta === "esse email, já está cadastrado") ||
-			("status" in data && (data.status === "email_registered" || data.status === "already_registered")));
-}

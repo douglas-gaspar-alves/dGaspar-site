@@ -5,8 +5,12 @@
 // O membro define a própria senha pelo "Perdeu a senha?" do portal,
 // recebendo o link por e-mail. Cadastro não autentica automaticamente.
 
-/** Webhook de entrada do cadastro gratuito no LAB. */
-export const SIGNUP_WEBHOOK_URL = "https://acre.apps.n8nitro.com/webhook/criar-conta-free";
+/**
+ * Webhook de entrada do FluentCommunity (cadastro gratuito no LAB).
+ * A documentação trata esta URL como senha: ela fica visível no HTML do
+ * formulário, então trate vazamentos como comprometimento do webhook.
+ */
+export const SIGNUP_WEBHOOK_URL = "https://lab.douglasgaspar.com/?fcom_action=incoming_webhook&webhook=6974ed52563aa25d2ccf16cd26997770e29ff48a9d26241e1eba7f8163b71b4b";
 
 /** Ponte same-origin: nenhuma credencial ou senha interna chega ao navegador. */
 export const SIGNUP_API_URL = "/api/lab/signup";
