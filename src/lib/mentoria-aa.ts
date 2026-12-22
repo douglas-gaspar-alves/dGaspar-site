@@ -1,7 +1,7 @@
 import { whatsappLink } from "./contact-links";
 
 export const oferta = {
-  nome: "Mentoria AA | Agência Agentica",
+  nome: "Mentoria Agência Agêntica",
   mentor: "Douglas Gaspar",
   valorIntegral: 4000,
   investimento: 3299,
@@ -9,10 +9,9 @@ export const oferta = {
   revisaoDias: 30,
   systemMeses: 3,
   labAnos: 1,
-  botao: "Quero conversar sobre a mentoria",
+  botao: "Falar com Douglas no WhatsApp",
 };
 
-export const nomeCurto = oferta.nome.split(" | ")[0];
 export const titulo = `${oferta.nome} com ${oferta.mentor}`;
 const reais = (valor: number) => valor
   .toLocaleString("pt-BR", {
@@ -28,28 +27,27 @@ export const porExtenso = (n: number) => ["zero", "um", "dois", "três", "quatro
 export const encontros = porExtenso(oferta.encontros);
 export const ultimo = oferta.encontros === 5 ? "quinto" : `${oferta.encontros}º`;
 export const prazo = `${oferta.revisaoDias} dias`;
-export const system = `${oferta.systemMeses} meses de acesso garantido ao A.C.R.E. System`;
+export const system = `${oferta.systemMeses} meses de acesso ao A.C.R.E. System`;
 export const lab = `${oferta.labAnos} ano de acesso ao LAB dGaspar`;
 
 export const bonus = [
   {
-    titulo: `Encontro de revisão após ${prazo}`,
-    texto: `${oferta.revisaoDias === 30 ? "Trinta dias" : prazo} depois do ${ultimo} encontro, revisamos o que funcionou, o que precisou de correção e o que ficou pendente. Decidimos juntos o que manter e o que ajustar.`,
+    titulo: "Um encontro extra de revisão",
+    texto: `Voltamos a conversar ${prazo} depois do ${ultimo} encontro. Traga o que você conseguiu aplicar do plano e os pontos que ainda precisam de ajuste.`,
   },
   {
     titulo: system,
     texto:
-      "Use o sistema para organizar o plano de marketing, preparar a primeira campanha e rever as decisões à medida que reunir dados.",
+      "Use o sistema para detalhar o primeiro mês do plano e acompanhar o que aconteceu depois da campanha.",
   },
   {
     titulo: lab,
-    texto: "Acesse a comunidade do Douglas para continuar estudando IA e automação enquanto aplica o que aprendeu.",
+    texto: "Continue estudando IA e automação na minha comunidade enquanto testa o que montamos juntos.",
   },
 ];
 export const resumo = `${oferta.encontros} encontros + ${bonus.length} bônus`;
-export const descricao = `Organize o atendimento, crie um agente de IA e planeje sua campanha com ${oferta.mentor}. Conheça os ${oferta.encontros} encontros, os ${bonus.length} bônus e o investimento de ${preco}.`;
+export const descricao = `Em ${oferta.encontros} encontros com ${oferta.mentor}, conecte atendimento, fluxos de trabalho e marketing. Prepare o plano anual e a primeira campanha do cliente.`;
 
-export const tarefa = "A tarefa que mais se repete no meu marketing é…";
-export const mensagem = `Olá, Douglas! Quero conversar sobre a ${nomeCurto} de ${preco}. ${tarefa}`;
+export const mensagem = `Olá, Douglas! Vi a ${oferta.nome} por ${preco}. Podemos conversar sobre como aplicar a IA no meu negócio?`;
 const telefone = new URL(whatsappLink).pathname.replace(/\D/g, "");
 export const whatsapp = `https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`;

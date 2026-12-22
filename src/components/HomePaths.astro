@@ -52,11 +52,11 @@ const {
 	path03Href = "#projetos",
 	path03Label = "Explore os projetos",
 	path04Title = "Mentoria",
-	path04Text = "Sua mentoria para tirar do papel uma Agência Agentica.",
-	path04Href,
-	path04Label = "",
+	path04Text = "Monte uma agência de marketing com agentes de IA na sua empresa.",
+	path04Href = "/mentoria-agencia-agentica/",
+	path04Label = "Conheça a mentoria",
 	path05Title = "Serviços",
-	path05Text = "Criação de sites por proposta; instalação de n8n e implementações de IA em breve.",
+	path05Text = "Consultoria de IA, mentoria e suporte técnico para n8n e Deskcomm CRM.",
 	path05Href = "#servicos",
 	path05Label = "Conheça os serviços",
 } = Astro.props;
@@ -106,7 +106,7 @@ const paths = [
 				<div class="paths-surface">
 					<div class="wrap" role="region" aria-label="Mapa do que faço">
 						<div class="section-title-row"><div><p class="eyebrow">{eyebrow}</p><h2 id="caminhos-title">{titleBefore}<br />{titleAfter} <em>{titleAccent}</em></h2></div><span class="section-index">{sectionIndex}</span></div>
-						<div class="path-list">{paths.map((path) => path.href ? <a class="path-row" href={path.href}><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">{path.label}<b aria-hidden="true">↗</b></span></a> : <div class="path-row path-row-disabled"><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">Agência Agentica<b aria-hidden="true">↗</b></span></div>)}</div>
+						<div class="path-list">{paths.map((path) => path.href ? <a class="path-row" href={path.href}><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">{path.label}<b aria-hidden="true">↗</b></span></a> : <div class="path-row path-row-disabled"><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">{path.label}</span></div>)}</div>
 					</div>
 				</div>
 			</section>

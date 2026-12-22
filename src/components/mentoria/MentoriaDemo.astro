@@ -1,115 +1,57 @@
 ---
 import MentoriaCTA from "./MentoriaCTA.astro";
-import MentoriaFicha from "./MentoriaFicha.astro";
-interface Props {
-  titulo?: string;
-  intro?: string;
-  pergunta?: string;
-  etapas?: { titulo: string; texto: string }[];
-  ficha?: { campo: string; valor: string }[];
-  fonte?: string;
-  rascunho?: string;
-  revisao?: string;
-  legenda?: string;
-  roteiro?: string;
-  cenario?: string;
-  aviso?: string;
-  acompanhar?: string;
-  fecho?: string;
-  apoio?: string;
-}
-const {
-  titulo = "Como uma conversa vira campanha?",
-  intro = "Imagine que alguém me mande esta mensagem pelo Instagram. A pergunta é simulada e as atividades são do meu curso Método A.C.R.E. Acompanhe as quatro etapas do atendimento até a campanha.",
-  pergunta = "A IA vai me entregar o plano pronto ou eu vou aprender a montar o meu?",
-  etapas = [
-    {
-      "titulo": "Registrar o pedido no Deskcomm CRM",
-      "texto": "A pessoa quer saber o que vai fazer no curso. Registro a dúvida e defino quem continua o atendimento."
-    },
-    {
-      "titulo": "Pedir ao agente que consulte a ementa",
-      "texto": "No n8n, o agente consulta a ementa e prepara uma resposta. Se a ementa não diz o que a pessoa quer saber, ele interrompe a tarefa e pede minha ajuda."
-    },
-    {
-      "titulo": "Conferir antes de responder",
-      "texto": "Leio o rascunho, confiro a ementa e acrescento uma pergunta para entender o contexto da pessoa."
-    },
-    {
-      "titulo": "Planejar no A.C.R.E. System",
-      "texto": "Se essa dúvida se repete, posso explicar melhor o papel da IA na próxima campanha. Minha ideia é mostrar o caderno e fazer uma conta junto com a pessoa."
-    }
-  ],
-  ficha = [
-    {
-      "campo": "Origem",
-      "valor": "Instagram"
-    },
-    {
-      "campo": "Etapa",
-      "valor": "Entender a necessidade"
-    },
-    {
-      "campo": "Responsável",
-      "valor": "Douglas"
-    },
-    {
-      "campo": "Próximo passo",
-      "valor": "Mostrar a primeira atividade"
-    },
-    {
-      "campo": "Retorno",
-      "valor": "Hoje, no horário combinado"
-    }
-  ],
-  fonte = "Ementa e caderno do curso",
-  rascunho = "Você aprende a montar o próprio plano. Na primeira aula, escolhe uma empresa e registra uma meta. A IA ajuda a comparar caminhos e revisar as contas.",
-  revisao = "Qual empresa você quer usar para montar o seu plano?",
-  legenda = "Douglas revisa e decide o que enviar",
-  roteiro = "Quem monta o plano, você ou a IA?",
-  cenario = "Para chegar a 10 matrículas com uma conversão de 25%, eu precisaria de 40 conversas qualificadas. Se a taxa cair para 20%, seriam 50. A IA ajuda a fazer a conta. Cabe a mim decidir se consigo atender essas pessoas.",
-  aviso = "Cenário didático com números fictícios",
-  acompanhar = "Quantas conversas ainda começam com a expectativa de receber um plano pronto?",
-  fecho = "Experimente com uma conversa sua. Qual informação você precisou buscar para responder? Essa pode ser a primeira fonte de consulta do seu agente.",
-  apoio = "Se quiser, me conte pelo WhatsApp qual tarefa você gostaria de delegar.",
-} = Astro.props;
+
+const bases = [
+  {
+    nome: "Atendimento",
+    titulo: "Seu CRM autônomo",
+    ferramenta: "Deskcomm CRM",
+    logo: "/images/icons/deskcomm-crm.svg",
+    texto: "Vamos instalar e configurar o Deskcomm CRM para organizar as conversas e os contatos. Você vai definir quais etapas do atendimento podem ser automatizadas e quando a equipe deve assumir.",
+  },
+  {
+    nome: "Tarefas e fluxos de trabalho",
+    titulo: "Automações e agentes no n8n",
+    ferramenta: "n8n",
+    logo: "/images/icons/n8n-logo-black-accent.svg",
+    texto: "Vamos separar os passos que seguem regras fixas das tarefas em que um agente precisa interpretar informações. No n8n, você vai montar e testar os dois tipos de fluxo.",
+  },
+  {
+    nome: "Marketing",
+    titulo: "Seu gerente autônomo de marketing",
+    ferramenta: "A.C.R.E. System",
+    logo: "/images/icons/acre-system-fundo-claro.svg",
+    texto: "Com o A.C.R.E. System, vamos preparar o plano de marketing do ano e usar esse plano para criar a primeira campanha. O plano revisado e a campanha compõem o projeto que você vai entregar ao cliente.",
+  },
+];
 ---
-<section class="aa-wrap aa-block aa-stack" id="pratica">
-  <p class="aa-label aa-kicker">Na prática · Exemplo simulado</p>
-  <h2 tabindex="-1">{titulo}</h2>
-  <p>{intro}</p>
+<section class="aa-block wrap" id="pratica">
+  <div class="aa-heading">
+    <div>
+      <p class="eyebrow">Como funciona</p>
+      <h2 tabindex="-1">As três bases da <em>sua agência</em></h2>
+    </div>
+    <p>Vamos começar organizando seus acessos e preparando a integração das ferramentas. Eu vou mostrar como elas trabalham juntas, do atendimento ao planejamento de marketing do cliente.</p>
+  </div>
   <div class="aa-work">
-    <p class="aa-question">{pergunta}</p>
     <div class="aa-demo">
-      {etapas.map((etapa, i) =>
+      {bases.map(({ nome, titulo, ferramenta, logo, texto }, i) => (
         <details open={i === 0}>
           <summary id={`passo-${i}`}>
-            <span class="aa-num">{String(i + 1).padStart(2, "0")}</span>{etapa.titulo}
+            <span class="aa-num">Base {i + 1}</span>{nome}
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
           </summary>
-          <div class="aa-sheet aa-stack" id={`folha-${i}`}>
-            <p>{etapa.texto}</p>
-            {i === 0 && <MentoriaFicha campos={ficha} />}
-            {i === 1 && <>
-              <p class="aa-small">Fonte · {fonte}</p>
-              <h3>Rascunho para revisão</h3>
-              <p class="aa-note">{rascunho}</p>
-            </>}
-            {i === 2 && <>
-              <p>{rascunho}</p>
-              <p class="aa-edit"><mark>{revisao}</mark></p>
-              <p class="aa-small">{legenda}</p>
-            </>}
-            {i === 3 && <>
-              <h3>{roteiro}</h3>
-              <p>{cenario}</p>
-              <p class="aa-small">{aviso}</p>
-              <p class="aa-note"><strong>O que acompanhar</strong> · {acompanhar}</p>
-            </>}
+          <div class="aa-sheet" id={`folha-${i}`}>
+            <img class="aa-base-logo" src={logo} width="144" height="48" alt={ferramenta} loading="lazy" />
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
           </div>
         </details>
-      )}
+      ))}
     </div>
   </div>
-  <p>{fecho}</p>
-  <MentoriaCTA posicao="demo" apoio={apoio} />
+  <div class="aa-follow">
+    <p>Se já tem um cliente ou quer aplicar as três bases na sua empresa, conte como você trabalha hoje.</p>
+    <MentoriaCTA posicao="demo" texto="Falar no WhatsApp" />
+  </div>
 </section>

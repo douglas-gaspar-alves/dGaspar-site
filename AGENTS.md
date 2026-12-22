@@ -1,3 +1,7 @@
+## Design (regra obrigatória)
+
+Before building, creating, or changing any page, component, section or style, read `DESIGN.md` in this directory and follow it as the rule for visual cohesion. It codifies the implemented design system (tokens in `src/styles/global.css`, per-family CSS scopes, typography, spacing, breakpoints, accessibility). When `BRAND.md` (parent project) conflicts with the implemented code, the code wins — record the divergence in `DESIGN.md` §12 instead of inventing a third way.
+
 ## Development
 
 When starting the dev server, use background mode:

@@ -1,31 +1,19 @@
 ---
-
-interface Props {
-  titulo?: string;
-  exemplos?: { legenda: string; texto: string }[];
-  fecho?: string;
-}
-const {
-  titulo = "Qual tarefa da semana ainda depende de você?",
-  exemplos = [
-    {
-      "legenda": "Quem atende clientes",
-      "texto": "Se você atende clientes, podemos começar por uma conversa que se perde entre o briefing e a entrega."
-    },
-    {
-      "legenda": "Quem cuida da própria empresa",
-      "texto": "Se cuida da própria empresa, podemos partir da pergunta que você responde antes de enviar uma proposta."
-    }
-  ],
-  fecho = "Entre os encontros, você precisará testar o fluxo, decidir o que o agente pode preparar e revisar o resultado. Se espera que outra pessoa cuide de toda a execução, vamos esclarecer esse ponto antes de você se inscrever.",
-} = Astro.props;
+import { oferta, bonus } from "../../lib/mentoria-aa";
+const destaques = [
+  { titulo: `${oferta.encontros} encontros`, detalhe: "Com Douglas Gaspar", icone: "M5 5h22v23H5zM10 2v6m12-6v6M5 12h22M11 19l3 3 7-7" },
+  { titulo: "3 bases", detalhe: "Atendimento, fluxos e marketing", icone: "M8 9h16q4 0 4 4v10q0 4-4 4H8q-4 0-4-4V13q0-4 4-4ZM16 9V4h-4m-2 12v3m12-3v3M1 16v5m30-5v5M13 23h6" },
+  { titulo: "1 projeto", detalhe: "Plano anual e primeira campanha", icone: "M3 12h9L27 5v21l-15-7H3zM12 12v7m-6 0 3 9h5l-3-9M30 13v5" },
+  { titulo: `${bonus.length} bônus`, detalhe: "Revisão, A.C.R.E. System e LAB", icone: "M3 10h26v6H3zM6 16v13h20V16M16 10v19M16 10C3 11 5 1 10 3q4 1 6 7Zm0 0c13 1 11-9 6-7q-4 1-6 7Z" },
+];
 ---
-<section id="perfil" class="aa-block aa-white">
-  <div class="aa-wrap aa-stack">
-    <h2>{titulo}</h2>
-    <div class="aa-profile">{exemplos.map(item =>
-      <div class="aa-stack"><h3>{item.legenda}</h3><p>{item.texto}</p></div>
-    )}</div>
-    <p>{fecho}</p>
-  </div>
-</section>
+<div class="aa-highlights">
+  <ul class="wrap" aria-label="O que a mentoria inclui">
+    {destaques.map(({ titulo, detalhe, icone }) => (
+      <li>
+        <svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><path d={icone} /></svg>
+        <div><strong>{titulo}</strong><span>{detalhe}</span></div>
+      </li>
+    ))}
+  </ul>
+</div>

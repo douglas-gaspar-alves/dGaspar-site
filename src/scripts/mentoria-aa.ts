@@ -3,6 +3,8 @@ type EventData = {
   aa_offer_view: Record<string, never>;
   aa_faq_open: { index: string };
   aa_whatsapp_click: { position: string };
+  aa_lead_open: { position: string };
+  aa_lead_submit: { position: string; resultado: string };
 };
 
 export function trackAA<K extends keyof EventData>(event: K, data: EventData[K]) {
@@ -57,12 +59,13 @@ function menu(desktop: MediaQueryList) {
 }
 
 function demo(desktop: MediaQueryList, reduced: MediaQueryList) {
-  const area = document.querySelector(".aa-demo")!;
+  const area = document.querySelector(".aa-demo");
+  if (!area) return;
   const items = Array.from(area.querySelectorAll("details"));
   const sheets = items.map((item) => item.querySelector<HTMLElement>(".aa-sheet")!);
   const list = document.createElement("div");
   list.setAttribute("role", "tablist");
-  list.setAttribute("aria-label", "Etapas da demonstração");
+  list.setAttribute("aria-label", "Bases da agência");
   list.setAttribute("aria-orientation", "vertical");
   const pages = document.createElement("div");
   pages.className = "aa-pages";
@@ -144,8 +147,8 @@ function demo(desktop: MediaQueryList, reduced: MediaQueryList) {
 
 function observe(reduced: MediaQueryList) {
   if (!("IntersectionObserver" in window)) return;
-  const price = document.querySelector(".aa-price")!;
-  const phrase = document.querySelector(".aa-phrase")!;
+  const price = document.querySelector(".aa-price");
+  const phrase = document.querySelector(".aa-phrase");
   const once = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -154,15 +157,15 @@ function observe(reduced: MediaQueryList) {
       else if (!reduced.matches) entry.target.classList.add(entry.target === phrase ? "aa-lit" : "aa-enter");
     }
   });
-  once.observe(price);
+  if (price) once.observe(price);
   if (!reduced.matches) {
-    phrase.classList.add("aa-waiting");
-    phrase.querySelectorAll<HTMLElement>("[data-word]").forEach((word, i) => {
+    phrase?.classList.add("aa-waiting");
+    phrase?.querySelectorAll<HTMLElement>("[data-word]").forEach((word, i) => {
       word.style.setProperty("--delay", `${i * 80}ms`);
     });
-    once.observe(phrase);
+    if (phrase) once.observe(phrase);
     document
-      .querySelectorAll("[data-aa-reveal], .aa-tools h3, .aa-profile h3")
+      .querySelectorAll("[data-aa-reveal]")
       .forEach((el) => once.observe(el));
   }
   const rows = Array.from(document.querySelectorAll(".aa-program li"));
@@ -179,7 +182,7 @@ function observe(reduced: MediaQueryList) {
 }
 
 export function initMentoria() {
-  const desktop = matchMedia("(min-width: 768px)");
+  const desktop = matchMedia("(width > 900px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   menu(desktop);
   demo(desktop, reduced);

@@ -1,30 +1,132 @@
 ---
+import { whatsappLink } from "../lib/contact-links";
+import { oferta } from "../lib/mentoria-aa";
 
-interface Props {
-  eyebrow?: string;
-  titleBefore?: string;
-  titleAccent?: string;
-  intro?: string;
-  consultingLabel?: string;
-  consultingDescription?: string;
-  mentoringLabel?: string;
-  mentoringDescription?: string;
-  consultingHref?: string;
-  mentoringHref?: string;
-}
-
-const {
-  eyebrow = "Como posso ajudar",
-  titleBefore = "Duas formas",
-  titleAccent = "de avançar.",
-  intro = "Consultoria de IA para empreendedores e mentoria para estruturar uma agência autônoma de marketing dentro da sua empresa.",
-  consultingLabel = "Consultoria de IA para empreendedores",
-  consultingDescription = "Encontre aplicações práticas de IA para os desafios do seu negócio.",
-  mentoringLabel = "Mentoria A.C.R.E.",
-  mentoringDescription = "Adicione uma agência autônoma de marketing à sua empresa.",
-  consultingHref = "/consultorias/",
-  mentoringHref = "/mentoria-acre/",
-} = Astro.props;
+const tools = [
+  {
+    id: "n8n",
+    name: "n8n",
+    logo: "n8n-logo-black-accent",
+    summary: "Conecte os aplicativos da sua empresa e automatize tarefas repetitivas.",
+    example: "No n8n, você monta fluxos de trabalho em um editor visual. Quando alguém preenche um formulário, por exemplo, o fluxo pode cadastrar o contato no CRM e avisar a equipe de vendas.",
+  },
+  {
+    id: "deskcomm",
+    name: "Deskcomm CRM",
+    logo: "deskcomm-crm",
+    summary: "Organize o atendimento pelo WhatsApp e acompanhe cada oportunidade no funil de vendas.",
+    example: "O Deskcomm CRM reúne as conversas do WhatsApp em uma caixa de entrada compartilhada. Um agente de IA pode fazer as primeiras perguntas e passar a conversa para um vendedor com o histórico do cliente.",
+  },
+];
 ---
 
-<section class="services-section" id="servicos" aria-labelledby="servicos-title"><div class="wrap services-inner"><div class="services-heading"><p class="eyebrow">{eyebrow}</p><h2 id="servicos-title">{titleBefore}<br />{titleAccent}</h2><p>{intro}</p></div><div class="service-list"><a class="service-item" href={consultingHref}><span>01</span><div><p>{consultingLabel}</p><small>{consultingDescription}</small></div><b aria-hidden="true">↗</b></a><a class="service-item" href={mentoringHref}><span>02</span><div><p>{mentoringLabel}</p><small>{mentoringDescription}</small></div><b aria-hidden="true">↗</b></a></div></div></section>
+<section class="services-section" id="servicos" aria-labelledby="servicos-title">
+  <div class="wrap">
+    <div class="services-heading">
+      <p class="eyebrow">Serviços</p>
+      <h2 id="servicos-title">Como posso <em>ajudar?</em></h2>
+    </div>
+    <div class="cards">
+      <a href="/consultorias/">
+        <strong>Consultoria de IA para empresários</strong>
+        <span>Vamos analisar a rotina da sua empresa e escolher onde vale a pena começar a usar IA.</span>
+        <b>Conheça a consultoria <span aria-hidden="true">↗</span></b>
+      </a>
+      <a href="/mentoria-agencia-agentica/">
+        <strong>{oferta.nome}</strong>
+        <span>Em cinco encontros, montamos juntos sua agência de marketing com agentes de IA e criamos a primeira campanha do cliente.</span>
+        <b>Conheça a mentoria <span aria-hidden="true">↗</span></b>
+      </a>
+      {tools.map(tool => (
+        <button type="button" aria-haspopup="dialog" aria-controls={tool.id}>
+          <img src={`/images/icons/${tool.logo}.svg`} alt={tool.name} />
+          <span>{tool.summary}</span>
+          <b>Instalação e manutenção <span aria-hidden="true">+</span></b>
+        </button>
+      ))}
+    </div>
+    {tools.map(tool => (
+      <dialog id={tool.id} aria-labelledby={`${tool.id}-title`}>
+        <button class="close" type="button" aria-label="Fechar">×</button>
+        <h3 id={`${tool.id}-title`}>{tool.name}</h3>
+        <p>{tool.example}</p>
+        <form method="dialog" data-tool={tool.name} data-url={whatsappLink}>
+          <fieldset>
+            <legend>De qual serviço você precisa?</legend>
+            {["Instalação", "Instalação e manutenção"].map(option => (
+              <label><input type="radio" name="service" value={option} required />{option}</label>
+            ))}
+          </fieldset>
+          <label>Nome<input name="person" autocomplete="name" required pattern=".*\S.*" maxlength="100" /></label>
+          <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>WhatsApp com DDD<input name="phone" type="tel" autocomplete="tel" required maxlength="22"
+            pattern="(?:[+]?55\s?)?\(?[1-9]\d\)?\s?\d{4,5}[\s\-]?\d{4}" title="Informe o DDD e o número, por exemplo (22) 99999-1234." /></label>
+          <small>Você poderá revisar a mensagem no WhatsApp antes de enviar.</small>
+          <button class="button button-primary" type="submit">Continuar no WhatsApp ↗</button>
+        </form>
+      </dialog>
+    ))}
+  </div>
+</section>
+
+<script>
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>("#servicos [aria-controls]")) {
+    const dialog = document.getElementById(trigger.getAttribute("aria-controls")!);
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+    trigger.addEventListener("click", () => dialog.showModal());
+    dialog.querySelector(".close")?.addEventListener("click", () => dialog.close());
+    const form = dialog.querySelector("form")!;
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const url = new URL(form.dataset.url!);
+      url.searchParams.set("text", [
+        `Olá, Douglas! Quero uma proposta para ${String(data.get("service")).toLowerCase()} do ${form.dataset.tool}.`,
+        `Nome: ${String(data.get("person")).trim()}`,
+        `E-mail: ${data.get("email")}`,
+        `WhatsApp: ${data.get("phone")}`,
+      ].join("\n"));
+      window.location.assign(url.href);
+    });
+  }
+</script>
+
+<style>
+  section { padding-block: clamp(78px, 9vw, 120px); }
+  h2 { margin: 0 0 40px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .cards > * {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+    background: var(--paper); color: var(--ink); border: 0; border-radius: 8px;
+    padding: clamp(24px, 3vw, 40px); text-decoration: none; text-align: left;
+    font: inherit; transition: transform .2s cubic-bezier(.22,1,.36,1);
+  }
+  .cards a { background: var(--blue); color: var(--white); }
+  strong, h3 { font: 600 clamp(24px, 2.4vw, 36px)/1.1 var(--font-display); letter-spacing: -.045em; text-wrap: balance; }
+  .cards img { height: 36px; width: auto; }
+  .cards > * > span, p { text-wrap: pretty; }
+  .cards button > span, dialog p, small { color: var(--muted); }
+  b { margin-top: auto; padding-top: 12px; width: 100%; display: flex; align-items: center; justify-content: space-between; color: var(--blue); font-size: 14px; }
+  a b { color: var(--lime); }
+  b span { font: 400 24px/1 var(--font-body); }
+  button { cursor: pointer; }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .cards > *:hover { transform: translateY(-2px); }
+  }
+  .cards > *:hover b { text-decoration: underline; }
+  dialog { width: min(520px, 92vw); max-height: 90dvh; border: none; border-radius: 8px; padding: clamp(20px, 3vw, 32px); color: var(--ink); overscroll-behavior: contain; }
+  dialog::backdrop { background: var(--ink); opacity: .75; }
+  .close { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: none; border-radius: 50%; font-size: 26px; background: var(--paper); color: var(--ink); }
+  .close:hover { color: var(--blue); }
+  h3 { margin: 0 40px 0 0; }
+  dialog p { font-size: 15px; }
+  form, form > label { display: grid; gap: 12px; }
+  form > label { gap: 4px; }
+  label, legend { font-size: 14px; font-weight: 600; }
+  fieldset { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; }
+  fieldset label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 400; }
+  input { accent-color: var(--blue); margin: 0; }
+  form > label input { width: 100%; min-width: 0; font: 400 16px var(--font-body); border: 1px solid var(--muted); border-radius: 8px; padding: 12px; }
+  input:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; gap: 16px; } }
+</style>

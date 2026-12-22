@@ -12,12 +12,19 @@ const bookingLinkPath = fileURLToPath(new URL("../lib/booking-link.ts", import.m
 const stylesPath = fileURLToPath(new URL("../styles/service-page.css", import.meta.url));
 
 describe("SPECSFY: US-001 FR-001 FR-002 FR-003 NFR-001", () => {
-  it("SPECSFY: US-001 FR-001 FR-002 FR-003 NFR-001 NFR-002 AC-001 links the Home service to the route", async () => {
+  it("SPECSFY: AC-001 mostra os links de consultoria e mentoria na home", async () => {
     const home = await readFile(homePath, "utf8");
     const services = await readFile(homeServicesPath, "utf8");
     expect(home).toContain("<HomeServices />");
-    expect(services).toContain('siteHref = "/servicos/criacao-de-sites/"');
-    expect(services).toContain('href={siteHref}');
+    expect(services).toContain('href="/consultorias/"');
+    expect(services).toContain('href="/mentoria-agencia-agentica/"');
+  });
+
+  it.each(["n8n", "Deskcomm CRM"])("SPECSFY: oferece instalação de %s pelo WhatsApp", async (tool) => {
+    const services = await readFile(homeServicesPath, "utf8");
+    expect(services).toContain(`name: "${tool}"`);
+    expect(services).toContain('["Instalação", "Instalação e manutenção"]');
+    expect(services).toContain('data-url={whatsappLink}');
   });
 
   it("SPECSFY: US-001 FR-001 FR-002 FR-003 NFR-001 NFR-002 AC-002 explains both roles of AI", async () => {

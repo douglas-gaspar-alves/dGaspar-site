@@ -47,10 +47,10 @@ describe("página de consultorias", () => {
 	it("conecta a home à rota própria e preserva o layout responsivo", () => {
 		expect(home).toContain("<HomePaths />");
 		expect(home).toContain("<HomeServices />");
-		expect(homePaths).toContain('path04Href = "/consultorias/"');
+		expect(homePaths).toContain('path05Href = "#servicos"');
 		expect(homePaths).toContain('href={path.href}');
-		expect(homeServices).toContain('businessHref = "/consultorias/"');
-		expect(homeServices).toContain('href={businessHref}');
+		expect(homeServices).toContain('href="/consultorias/"');
+		expect(homeServices).toContain('Consultoria de IA para empresários');
 		expect(hero).toContain('class="wrap consulting-page-hero-content"');
 		expect(page).not.toContain('class="consulting-page-hero-visual"');
 		expect(css).toContain("/images/consultorias-hero.webp");

@@ -1,16 +1,20 @@
 ---
+import MentoriaCTA from "./MentoriaCTA.astro";
 
 interface Props {
   primeira?: string;
   segunda?: string;
 }
 const {
-  primeira = "Se o cliente mudar de ideia,",
-  segunda = "seu agente sabe quando parar?",
+  primeira = "Planeje o marketing do ano da sua empresa",
+  segunda = "e crie sua primeira campanha.",
 } = Astro.props;
 ---
-<div class="aa-phrase aa-block">
-  <p class="aa-wrap">{[primeira, segunda].map(linha =>
+<div class="aa-phrase aa-block aa-dark">
+  <p class="wrap">{[primeira, segunda].map(linha =>
     <span>{linha.split(" ").map(palavra => <><span data-word={palavra}>{palavra}</span>{" "}</>)}</span>
   )}</p>
+  <div class="wrap aa-phrase-action" data-aa-reveal>
+    <MentoriaCTA posicao="frase" texto="Quero criar minha primeira campanha" apoio="Converse com Douglas no WhatsApp." />
+  </div>
 </div>

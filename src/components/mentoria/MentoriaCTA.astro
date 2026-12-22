@@ -1,17 +1,18 @@
 ---
 import { oferta, whatsapp } from "../../lib/mentoria-aa";
 interface Props {
-  posicao: "hero" | "demo" | "oferta" | "final";
-  apoio: string;
+  posicao: "hero" | "demo" | "frase" | "oferta" | "final";
+  apoio?: string;
   texto?: string;
   destino?: string;
 }
 const { posicao, apoio, texto = oferta.botao, destino = whatsapp } = Astro.props;
 ---
 <div class="aa-action">
-  <a class="aa-cta" href={destino} data-aa-position={posicao} aria-describedby={`apoio-${posicao}`}>
+  <a class:list={["button", "aa-cta", posicao === "final" || posicao === "frase" ? "button-light" : "button-primary"]}
+    href={destino} data-aa-position={posicao} data-aa-lead-open={posicao} aria-describedby={apoio && `apoio-${posicao}`}>
+    <img src="/images/icons/whatsapp.svg" alt="" width="23" height="23" />
     {texto}
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
   </a>
-  <p class="aa-small" id={`apoio-${posicao}`}>{apoio}</p>
+  {apoio && <p class="aa-small" id={`apoio-${posicao}`}>{apoio}</p>}
 </div>

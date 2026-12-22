@@ -1,58 +1,57 @@
 ---
-import { encontros, ultimo, prazo, system, lab, preco, precoIntegral, bonus, porExtenso } from "../../lib/mentoria-aa";
-const quantidadeBonus = porExtenso(bonus.length);
+import { ultimo, prazo, system, lab, preco, precoIntegral } from "../../lib/mentoria-aa";
 interface Props {
   titulo?: string;
   perguntas?: { pergunta: string; resposta: string }[];
 }
 const {
-  titulo = "Dúvidas antes da conversa",
+  titulo = "Dúvidas frequentes",
   perguntas = [
     {
-      "pergunta": "O que você chama de agência agêntica?",
-      "resposta": "É uma operação de marketing em que agentes de IA ajudam em tarefas definidas pela equipe. Você informa o objetivo e as fontes. O agente prepara uma parte do trabalho, e uma pessoa confere antes de responder ou seguir adiante."
+      "pergunta": "O que é uma agência agêntica?",
+      "resposta": "É como eu organizo uma operação que conecta atendimento, fluxos de trabalho e marketing. Agentes de IA ajudam nas etapas que exigem interpretação, e você define quando a equipe precisa assumir."
     },
     {
-      "pergunta": "Posso fazer a mentoria se trabalho sozinho ou dentro de uma empresa?",
-      "resposta": "Sim. Não é preciso ter uma agência. Escolha um produto ou serviço da sua empresa e uma conversa de atendimento que você conhece bem."
+      "pergunta": "Já preciso ter uma agência?",
+      "resposta": "Não. Você pode trabalhar por conta própria, dirigir uma agência ou cuidar do marketing de uma empresa. Vamos começar com um produto ou serviço que você conhece bem."
     },
     {
       "pergunta": "Preciso saber programar?",
-      "resposta": "Vamos desenhar a tarefa em linguagem simples antes de configurar o fluxo. Você fará os testes comigo. Se a sua instalação pedir trabalho técnico adicional, identificaremos isso antes de ativar o fluxo."
+      "resposta": "Eu mostro a configuração das ferramentas e você testa comigo. Se alguma instalação exigir ajuda técnica, vamos identificar o que falta antes de usar a operação com clientes."
     },
     {
-      "pergunta": "Você monta tudo para mim?",
-      "resposta": `Eu conduzo a implantação com você. Você traz o contexto da empresa, decide o que o agente pode fazer e testa o fluxo. No ${ultimo} encontro, você conduz o ensaio.`
+      "pergunta": "Você faz a implantação por mim?",
+      "resposta": `Fazemos juntos. Eu mostro como configurar as ferramentas e você participa dos testes. No ${ultimo} encontro, vamos revisar o plano do cliente e criar uma campanha.`
     },
     {
       "pergunta": "O agente vai enviar respostas aos meus clientes?",
-      "resposta": "Na demonstração, ele prepara um rascunho para uma pessoa revisar. Antes de qualquer envio, é preciso conferir o destino, testar os limites e autorizar a ação. Se faltar informação, alguém assume a conversa."
+      "resposta": "Durante a configuração do CRM, vamos definir o que pode ser automatizado e quando a equipe deve assumir a conversa. Você testa essas regras antes de usar o fluxo com clientes."
     },
     {
       "pergunta": "O curso Método A.C.R.E. está incluído?",
-      "resposta": `Uso o curso como exemplo na demonstração. A oferta da mentoria inclui ${encontros} encontros e ${quantidadeBonus} bônus, descritos nesta página.`
+      "resposta": `Por padrão, o curso não está incluso nesta mentoria. Com ${lab}, incluído como bônus, você terá acesso ao curso.`
     },
     {
       "pergunta": "Por quanto tempo tenho acesso ao System e ao LAB?",
-      "resposta": `A oferta inclui ${system} e ${lab}. Antes da inscrição, confira comigo quando começa cada período e quais condições se aplicam ao acesso.`
+      "resposta": `Estão incluídos ${system} e ${lab}. Vamos confirmar juntos a data de início de cada acesso antes da inscrição.`
     },
     {
-      "pergunta": "Há outros custos?",
-      "resposta": "Pode haver, conforme as ferramentas que você já usa e o fluxo escolhido. Hospedagem, Deskcomm CRM, n8n e serviços de IA podem ter custos próprios. Vamos olhar seu cenário antes de contratar ou ativar recursos."
+      "pergunta": "Vou precisar pagar pelas ferramentas?",
+      "resposta": "Os custos das ferramentas não estão incluídos no valor da mentoria, mas você não é obrigado a comprar ferramentas novas. Podemos usar as que você já tem, embora isso possa limitar o desempenho das entregas. O Deskcomm CRM e o n8n são gratuitos. Os custos ficam com a hospedagem e a IA. Em média, as opções que recomendo ficam em torno de R$ 90 por mês para as duas ferramentas. Você pode usar a sua conta do ChatGPT e adicionar créditos conforme a operação crescer. Por isso, recomendo calcular o custo anual das ferramentas antes de contratar qualquer uma delas."
     },
     {
       "pergunta": "Quando fazemos o encontro de revisão?",
-      "resposta": `É um encontro adicional, ${prazo} após o ${ultimo} encontro, independentemente da data da compra. Vamos rever o que funcionou, o que precisou de correção e uma pendência.`
+      "resposta": `A revisão acontece ${prazo} após o ${ultimo} encontro. Contamos o prazo a partir desse encontro, independentemente da data da compra. Vamos revisar o que você conseguiu aplicar e decidir o que precisa de ajuste.`
     },
     {
-      "pergunta": "Como conversamos sobre a inscrição?",
-      "resposta": `O valor integral é ${precoIntegral}. Com o desconto, o investimento total fica em ${preco}. Abra o WhatsApp e me conte qual tarefa quer organizar. Vamos conferir a agenda, o formato e a forma de pagamento. Assim que o pagamento for confirmado, sua inscrição estará feita.`
+      "pergunta": "Como faço a inscrição?",
+      "resposta": `Fale comigo pelo WhatsApp para acertarmos a agenda, o formato dos encontros e o pagamento. O valor integral é ${precoIntegral}. Com o desconto, a mentoria custa ${preco}. A confirmação do pagamento conclui a inscrição.`
     }
   ],
 } = Astro.props;
 ---
-<section id="duvidas" class="aa-block aa-wrap aa-stack">
-  <h2 tabindex="-1">{titulo}</h2>
+<section id="duvidas" class="aa-block wrap aa-columns">
+  <h2 tabindex="-1" class="aa-guide">{titulo}</h2>
   <div class="aa-faq">{perguntas.map(item =>
     <details><summary>{item.pergunta}</summary><p>{item.resposta}</p></details>
   )}</div>

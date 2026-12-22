@@ -1,29 +1,15 @@
 ---
 import { oferta } from "../../lib/mentoria-aa";
-interface Props {
-  titulo?: string;
-  intro?: string;
-  metodo?: string;
-  pergunta?: string;
-  retrato?: string;
-  alt?: string;
-}
-const {
-  titulo = "Quem vai ser o seu mentor?",
-  intro = `Sou ${oferta.mentor}. Estudo e compartilho o que faço com inteligência artificial, automação e marketing. Uso o Método A.C.R.E. para acompanhar o que acontece desde o primeiro anúncio até a decisão de compra.`,
-  metodo = "Gosto de inverter os papéis durante a mentoria. Primeiro, mostro como eu atenderia um pedido. Depois, você assume o atendimento e eu viro o cliente. É aí que descobrimos o que ainda depende de você.",
-  pergunta = "Se eu sair agora, você consegue pegar o próximo pedido e conduzir até o fim?",
-  retrato = "/images/douglas-bust.webp",
-  alt = "Retrato ilustrado de Douglas Gaspar",
-} = Astro.props;
 ---
-<section id="douglas" class="aa-block aa-wrap aa-grid">
-  <div class="aa-stack">
-    <h2>{titulo}</h2>
-    <p>{intro}</p><p>{metodo}</p>
-    <blockquote class="aa-note">{pergunta}</blockquote>
+<section class="aa-block wrap aa-mentor" id="douglas">
+  <div class="aa-photos" data-aa-reveal>
+    <img src="/images/douglas-frame-smile.webp" alt="" width="732" height="1085" loading="lazy" />
+    <img src="/images/douglas-frame-laugh.webp" alt="" width="625" height="1149" loading="lazy" />
   </div>
-  <div class="aa-portrait" data-aa-reveal>
-    <img src={retrato} alt={alt} width="786" height="997" loading="lazy" decoding="async" />
+  <div>
+    <p class="eyebrow">Seu mentor</p>
+    <h2 tabindex="-1">Eu sou <em>{oferta.mentor}.</em></h2>
+    <p>Ajudo empreendedores a usar IA no marketing. Na mentoria, vou acompanhar você desde a preparação dos acessos até o teste das ferramentas juntas.</p>
+    <p>Quero que você saiba conferir o que sai de cada etapa e usar essas informações para revisar o plano que vai entregar ao cliente.</p>
   </div>
 </section>

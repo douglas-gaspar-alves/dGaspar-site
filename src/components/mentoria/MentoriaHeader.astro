@@ -8,23 +8,23 @@ interface Props {
 const {
   logo = "/images/logo-dgaspar.svg",
   alt = "dGaspar",
-  atalho = "Ver preço",
+  atalho = "Ver investimento",
   links = [
-    { texto: "Encontros", destino: "#encontros" },
-    { texto: "Trindade da IA", destino: "#ferramentas" },
-    { texto: "Na prática", destino: "#pratica" },
+    { texto: "Como funciona", destino: "#pratica" },
+    { texto: "Os encontros", destino: "#encontros" },
+    { texto: "Seu mentor", destino: "#douglas" },
     { texto: "Dúvidas", destino: "#duvidas" },
   ],
 } = Astro.props;
 ---
-<header class="aa-header aa-wrap">
-  <a href="#inicio" class="aa-brand" aria-label="dGaspar, início da Mentoria AA">
+<header class="aa-header wrap">
+  <a href="/" class="aa-brand" aria-label="dGaspar, página inicial">
     <img src={logo} width="142" height="44" alt={alt} />
   </a>
-  <a class="aa-jump" href="#preco">{atalho}
-    <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6" /></svg>
+  <a class="aa-jump button button-small" href="#preco">{atalho}
+    <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M5 16h11V5" /></svg>
   </a>
-  <button type="button" aria-controls="aa-menu" aria-haspopup="dialog" hidden>Menu <i aria-hidden="true"></i></button>
+  <button type="button" aria-controls="aa-menu" aria-haspopup="dialog" hidden><span class="sr-only">Menu</span><i aria-hidden="true"></i></button>
   <nav aria-label="Mentoria">{links.map(link => <a href={link.destino}>{link.texto}</a>)}</nav>
   <dialog id="aa-menu" aria-label="Menu da mentoria">
     <button type="button">Fechar <i aria-hidden="true"></i></button>
