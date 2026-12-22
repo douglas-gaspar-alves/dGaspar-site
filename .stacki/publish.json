@@ -3,7 +3,11 @@
   "defaultTarget": "all",
   "githubAccount": "",
   "hosting": {
-    "provider": "none"
+    "provider": "cloudflare",
+    "accountId": "38832e58c6a5f68047c83885611e9b7a",
+    "project": "dgaspar-site",
+    "branch": "main",
+    "directory": "dist"
   },
   "buildScript": "build",
   "beforePublish": [],
