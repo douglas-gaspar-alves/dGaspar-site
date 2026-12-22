@@ -1,0 +1,16 @@
+---
+
+interface Props {
+  primeira?: string;
+  segunda?: string;
+}
+const {
+  primeira = "Se o cliente mudar de ideia,",
+  segunda = "seu agente sabe quando parar?",
+} = Astro.props;
+---
+<div class="aa-phrase aa-block">
+  <p class="aa-wrap">{[primeira, segunda].map(linha =>
+    <span>{linha.split(" ").map(palavra => <><span data-word={palavra}>{palavra}</span>{" "}</>)}</span>
+  )}</p>
+</div>

@@ -1,0 +1,59 @@
+---
+import { encontros, ultimo, prazo, system, lab, preco, precoIntegral, bonus, porExtenso } from "../../lib/mentoria-aa";
+const quantidadeBonus = porExtenso(bonus.length);
+interface Props {
+  titulo?: string;
+  perguntas?: { pergunta: string; resposta: string }[];
+}
+const {
+  titulo = "Dúvidas antes da conversa",
+  perguntas = [
+    {
+      "pergunta": "O que você chama de agência agêntica?",
+      "resposta": "É uma operação de marketing em que agentes de IA ajudam em tarefas definidas pela equipe. Você informa o objetivo e as fontes. O agente prepara uma parte do trabalho, e uma pessoa confere antes de responder ou seguir adiante."
+    },
+    {
+      "pergunta": "Posso fazer a mentoria se trabalho sozinho ou dentro de uma empresa?",
+      "resposta": "Sim. Não é preciso ter uma agência. Escolha um produto ou serviço da sua empresa e uma conversa de atendimento que você conhece bem."
+    },
+    {
+      "pergunta": "Preciso saber programar?",
+      "resposta": "Vamos desenhar a tarefa em linguagem simples antes de configurar o fluxo. Você fará os testes comigo. Se a sua instalação pedir trabalho técnico adicional, identificaremos isso antes de ativar o fluxo."
+    },
+    {
+      "pergunta": "Você monta tudo para mim?",
+      "resposta": `Eu conduzo a implantação com você. Você traz o contexto da empresa, decide o que o agente pode fazer e testa o fluxo. No ${ultimo} encontro, você conduz o ensaio.`
+    },
+    {
+      "pergunta": "O agente vai enviar respostas aos meus clientes?",
+      "resposta": "Na demonstração, ele prepara um rascunho para uma pessoa revisar. Antes de qualquer envio, é preciso conferir o destino, testar os limites e autorizar a ação. Se faltar informação, alguém assume a conversa."
+    },
+    {
+      "pergunta": "O curso Método A.C.R.E. está incluído?",
+      "resposta": `Uso o curso como exemplo na demonstração. A oferta da mentoria inclui ${encontros} encontros e ${quantidadeBonus} bônus, descritos nesta página.`
+    },
+    {
+      "pergunta": "Por quanto tempo tenho acesso ao System e ao LAB?",
+      "resposta": `A oferta inclui ${system} e ${lab}. Antes da inscrição, confira comigo quando começa cada período e quais condições se aplicam ao acesso.`
+    },
+    {
+      "pergunta": "Há outros custos?",
+      "resposta": "Pode haver, conforme as ferramentas que você já usa e o fluxo escolhido. Hospedagem, Deskcomm CRM, n8n e serviços de IA podem ter custos próprios. Vamos olhar seu cenário antes de contratar ou ativar recursos."
+    },
+    {
+      "pergunta": "Quando fazemos o encontro de revisão?",
+      "resposta": `É um encontro adicional, ${prazo} após o ${ultimo} encontro, independentemente da data da compra. Vamos rever o que funcionou, o que precisou de correção e uma pendência.`
+    },
+    {
+      "pergunta": "Como conversamos sobre a inscrição?",
+      "resposta": `O valor integral é ${precoIntegral}. Com o desconto, o investimento total fica em ${preco}. Abra o WhatsApp e me conte qual tarefa quer organizar. Vamos conferir a agenda, o formato e a forma de pagamento. Assim que o pagamento for confirmado, sua inscrição estará feita.`
+    }
+  ],
+} = Astro.props;
+---
+<section id="duvidas" class="aa-block aa-wrap aa-stack">
+  <h2 tabindex="-1">{titulo}</h2>
+  <div class="aa-faq">{perguntas.map(item =>
+    <details><summary>{item.pergunta}</summary><p>{item.resposta}</p></details>
+  )}</div>
+</section>

@@ -5,26 +5,26 @@ interface Props {
   titleBefore?: string;
   titleAccent?: string;
   intro?: string;
-  siteLabel?: string;
-  personalLabel?: string;
-  businessLabel?: string;
-  siteHref?: string;
-  personalHref?: string;
-  businessHref?: string;
+  consultingLabel?: string;
+  consultingDescription?: string;
+  mentoringLabel?: string;
+  mentoringDescription?: string;
+  consultingHref?: string;
+  mentoringHref?: string;
 }
 
 const {
-  eyebrow = "Da ideia à implementação",
-  titleBefore = "Quando for hora",
-  titleAccent = "construir.",
-  intro = "Também assumo projetos de execução com escopo definido em conjunto.",
-  siteLabel = "Criação de sites",
-  personalLabel = "Consultoria pessoal",
-  businessLabel = "Consultoria empresarial",
-  siteHref = "/servicos/criacao-de-sites/",
-  personalHref = "/consultorias/agente-de-ia-pessoal/",
-  businessHref = "/consultorias/",
+  eyebrow = "Como posso ajudar",
+  titleBefore = "Duas formas",
+  titleAccent = "de avançar.",
+  intro = "Consultoria de IA para empreendedores e mentoria para estruturar uma agência autônoma de marketing dentro da sua empresa.",
+  consultingLabel = "Consultoria de IA para empreendedores",
+  consultingDescription = "Encontre aplicações práticas de IA para os desafios do seu negócio.",
+  mentoringLabel = "Mentoria A.C.R.E.",
+  mentoringDescription = "Adicione uma agência autônoma de marketing à sua empresa.",
+  consultingHref = "/consultorias/",
+  mentoringHref = "/mentoria-acre/",
 } = Astro.props;
 ---
 
-<section class="services-section" id="servicos" aria-labelledby="servicos-title"><div class="wrap services-inner"><div class="services-heading"><p class="eyebrow">{eyebrow}</p><h2 id="servicos-title">{titleBefore}<br />de <em>{titleAccent}</em></h2><p>{intro}</p></div><div class="service-list"><a class="service-item" href={siteHref}><span>01</span><p>{siteLabel}</p><b aria-hidden="true">↗</b></a><a class="service-item" href={personalHref}><span>02</span><p>{personalLabel}</p><b aria-hidden="true">↗</b></a><a class="service-item" href={businessHref}><span>03</span><p>{businessLabel}</p><b aria-hidden="true">↗</b></a></div></div></section>
+<section class="services-section" id="servicos" aria-labelledby="servicos-title"><div class="wrap services-inner"><div class="services-heading"><p class="eyebrow">{eyebrow}</p><h2 id="servicos-title">{titleBefore}<br />{titleAccent}</h2><p>{intro}</p></div><div class="service-list"><a class="service-item" href={consultingHref}><span>01</span><div><p>{consultingLabel}</p><small>{consultingDescription}</small></div><b aria-hidden="true">↗</b></a><a class="service-item" href={mentoringHref}><span>02</span><div><p>{mentoringLabel}</p><small>{mentoringDescription}</small></div><b aria-hidden="true">↗</b></a></div></div></section>

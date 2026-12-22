@@ -1,0 +1,10 @@
+---
+import { oferta } from "../../lib/mentoria-aa";
+interface Props { assinatura?: string; home?: string; privacidade?: string; voltar?: string }
+const { assinatura = oferta.mentor, home = "/", privacidade = "/privacidade/", voltar = "Voltar ao início" } = Astro.props;
+---
+<footer class="aa-wrap aa-footer">
+  <span>© {new Date().getFullYear()} <a href={home}>{assinatura}</a> · {oferta.nome}</span>
+  <a href="#inicio">{voltar} ↑</a>
+  <a href={privacidade}>Privacidade</a>
+</footer>

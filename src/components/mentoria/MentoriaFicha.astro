@@ -1,0 +1,7 @@
+---
+interface Props { campos: { campo: string; valor: string }[] }
+const { campos } = Astro.props;
+---
+<dl class="aa-fields">
+  {campos.map(({ campo, valor }) => <div><dt>{campo}</dt><dd>{valor}</dd></div>)}
+</dl>

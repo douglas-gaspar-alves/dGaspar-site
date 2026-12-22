@@ -1,0 +1,25 @@
+---
+import MentoriaCTA from "./MentoriaCTA.astro";
+import { oferta, tarefa, resumo, preco, precoIntegral } from "../../lib/mentoria-aa";
+interface Props {
+  titulo?: string;
+  convite?: string;
+  balao?: string;
+  apoio?: string;
+}
+const {
+  titulo = "Qual tarefa você quer delegar ao seu primeiro agente?",
+  convite = "Me conte o que você faz hoje, do pedido do cliente até a entrega. Vamos conversar sobre onde a IA pode ajudar.",
+  balao = tarefa,
+  apoio = "A conversa abre no WhatsApp. Revise e edite a mensagem antes de enviar.",
+} = Astro.props;
+---
+<section id="conversa" class="aa-white aa-block">
+  <div class="aa-wrap aa-stack">
+    <h2>{titulo}</h2>
+    <p>{convite}</p>
+    <p class="aa-bubble" data-aa-reveal>{balao}</p>
+    <p class="aa-summary">{oferta.nome} · {resumo}<br />De <s>{precoIntegral}</s> por <strong>{preco}</strong></p>
+    <MentoriaCTA posicao="final" apoio={apoio} />
+  </div>
+</section>

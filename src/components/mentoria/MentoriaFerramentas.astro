@@ -1,0 +1,49 @@
+---
+interface Props {
+  titulo?: string;
+  chamada?: string;
+  linhas?: { nome: string; funcao: string; texto: string }[];
+  fecho?: string;
+}
+const {
+  titulo = "A Trindade da IA",
+  chamada = "Um único pedido de orçamento põe as três ferramentas da sua agência para trabalhar.",
+  linhas = [
+    {
+      nome: "Deskcomm CRM",
+      funcao: "Atendimento e vendas",
+      texto: "Você acompanha cada pedido, sabe quem ficou de enviar a proposta e quando retomar a conversa.",
+    },
+    {
+      nome: "n8n",
+      funcao: "Agentes e automação",
+      texto: "Você define o que o agente consulta, o que pode preparar e quando precisa chamar alguém da equipe.",
+    },
+    {
+      nome: "A.C.R.E. System",
+      funcao: "Planejamento de marketing",
+      texto: "Você usa o que aprendeu nas conversas para escolher a mensagem da campanha e decidir como acompanhar o resultado.",
+    },
+  ],
+  fecho = "Vamos testar cada ferramenta com o mesmo pedido. Se uma conexão ainda precisar de ajustes, passamos as informações de uma etapa para a outra manualmente.",
+} = Astro.props;
+const icones = [
+  "M5 6h25v17H15l-7 6v-6H5zM11 12h13M11 17h8M34 14h3v18h-5v5l-6-5h-8v-5",
+  "M11 21h7q4 0 4-4v-4q0-5 5-5h3M11 21h7q4 0 4 4v4q0 5 5 5h3M2 17h9v9H2zM30 4h9v9h-9zM30 29h9v9h-9z",
+  "M4 34V6h24M11 27v-6m7 6v-9m7 9V15m7 12V12M9 15l8-5 6 2L36 3m-8 0h8v8M4 34h34",
+];
+---
+<section id="ferramentas" class="aa-block">
+  <div class="aa-wrap">
+    <h2 tabindex="-1">{titulo}</h2>
+    <p class="aa-tools-intro">{chamada}</p>
+    <div class="aa-tools">{linhas.map((item, i) =>
+      <div>
+        <h3><svg width="40" height="40" viewBox="0 0 42 42" aria-hidden="true"><path d={icones[i]} /></svg>{item.nome}</h3>
+        <strong>{item.funcao}</strong>
+        <p>{item.texto}</p>
+      </div>
+    )}</div>
+    <p class="aa-small">{fecho}</p>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import { oferta } from "../../lib/mentoria-aa";
+interface Props {
+  titulo?: string;
+  intro?: string;
+  metodo?: string;
+  pergunta?: string;
+  retrato?: string;
+  alt?: string;
+}
+const {
+  titulo = "Quem vai ser o seu mentor?",
+  intro = `Sou ${oferta.mentor}. Estudo e compartilho o que faço com inteligência artificial, automação e marketing. Uso o Método A.C.R.E. para acompanhar o que acontece desde o primeiro anúncio até a decisão de compra.`,
+  metodo = "Gosto de inverter os papéis durante a mentoria. Primeiro, mostro como eu atenderia um pedido. Depois, você assume o atendimento e eu viro o cliente. É aí que descobrimos o que ainda depende de você.",
+  pergunta = "Se eu sair agora, você consegue pegar o próximo pedido e conduzir até o fim?",
+  retrato = "/images/douglas-bust.webp",
+  alt = "Retrato ilustrado de Douglas Gaspar",
+} = Astro.props;
+---
+<section id="douglas" class="aa-block aa-wrap aa-grid">
+  <div class="aa-stack">
+    <h2>{titulo}</h2>
+    <p>{intro}</p><p>{metodo}</p>
+    <blockquote class="aa-note">{pergunta}</blockquote>
+  </div>
+  <div class="aa-portrait" data-aa-reveal>
+    <img src={retrato} alt={alt} width="786" height="997" loading="lazy" decoding="async" />
+  </div>
+</section>

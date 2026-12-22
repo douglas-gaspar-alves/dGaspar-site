@@ -1,0 +1,1 @@
+{"name":"prerender","compatibilityDate":"2026-10-21","compatibilityFlags":["nodejs_als"],"env":{"BOT_METRICS":{"type":"analytics-engine-dataset","name":"dgaspar_bots"},"SESSION":{"type":"kv"},"IMAGES":{"type":"images"}},"manifest":{"type":"partial","mainModule":"prerender-entry.Be6qy-LG.mjs","modules":{}}}

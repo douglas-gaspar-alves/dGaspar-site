@@ -1,0 +1,31 @@
+---
+
+interface Props {
+  titulo?: string;
+  exemplos?: { legenda: string; texto: string }[];
+  fecho?: string;
+}
+const {
+  titulo = "Qual tarefa da semana ainda depende de você?",
+  exemplos = [
+    {
+      "legenda": "Quem atende clientes",
+      "texto": "Se você atende clientes, podemos começar por uma conversa que se perde entre o briefing e a entrega."
+    },
+    {
+      "legenda": "Quem cuida da própria empresa",
+      "texto": "Se cuida da própria empresa, podemos partir da pergunta que você responde antes de enviar uma proposta."
+    }
+  ],
+  fecho = "Entre os encontros, você precisará testar o fluxo, decidir o que o agente pode preparar e revisar o resultado. Se espera que outra pessoa cuide de toda a execução, vamos esclarecer esse ponto antes de você se inscrever.",
+} = Astro.props;
+---
+<section id="perfil" class="aa-block aa-white">
+  <div class="aa-wrap aa-stack">
+    <h2>{titulo}</h2>
+    <div class="aa-profile">{exemplos.map(item =>
+      <div class="aa-stack"><h3>{item.legenda}</h3><p>{item.texto}</p></div>
+    )}</div>
+    <p>{fecho}</p>
+  </div>
+</section>

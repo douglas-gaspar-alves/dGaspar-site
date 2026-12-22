@@ -1,0 +1,46 @@
+---
+import MentoriaCTA from "./MentoriaCTA.astro";
+import { oferta, titulo as nomePrograma, preco, precoIntegral, desconto, encontros, prazo, ultimo, bonus } from "../../lib/mentoria-aa";
+interface Props {
+  titulo?: string;
+  programa?: string;
+  itensBonus?: { titulo: string; texto: string }[];
+  rotulo?: string;
+  apoio?: string;
+}
+const {
+  titulo = "Quanto custa a Mentoria AA?",
+  programa = `Nos ${encontros} encontros de implantação, você organiza o atendimento, cria seu primeiro agente e planeja a campanha. A revisão é um encontro extra, ${prazo} depois do ${ultimo}.`,
+  itensBonus = bonus,
+  rotulo = "Investimento total",
+  apoio = "Vamos combinar pelo WhatsApp a agenda, o pagamento e o início dos acessos. Também vamos conferir possíveis custos de ferramentas externas. O clique não gera cobrança.",
+} = Astro.props;
+---
+<section id="investimento" class="aa-dark aa-block">
+  <div class="aa-wrap aa-stack">
+    <h2 tabindex="-1">{titulo}</h2>
+    <div class="aa-grid">
+      <div class="aa-stack">
+        <h3>{nomePrograma}</h3>
+        <p>{programa}</p>
+        <ol>{itensBonus.map((item, i) =>
+          <li class="aa-stack">
+            <span class="aa-small">Bônus {i + 1}</span>
+            <h3>{item.titulo}</h3>
+            <p>{item.texto}</p>
+          </li>
+        )}</ol>
+      </div>
+      <div id="preco">
+        <div class="aa-decision aa-stack">
+          <h3 tabindex="-1">{rotulo}</h3>
+          <p class="aa-was">De <s>{precoIntegral}</s> por</p>
+          <strong class="aa-price">{preco}</strong>
+          <p class="aa-saving">Desconto de {desconto}</p>
+          <p>Inclui os {oferta.encontros} encontros e os {itensBonus.length} bônus.</p>
+          <MentoriaCTA posicao="oferta" apoio={apoio} />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

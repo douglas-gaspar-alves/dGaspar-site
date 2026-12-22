@@ -1,0 +1,60 @@
+---
+import MentoriaCTA from "./MentoriaCTA.astro";
+import { oferta, encontros, preco, precoIntegral, resumo } from "../../lib/mentoria-aa";
+interface Props {
+  titulo?: string;
+  destaque?: string;
+  subtitulo?: string;
+  publico?: string;
+  apoio?: string;
+  legenda?: string;
+  pergunta?: string;
+  registros?: string[];
+  assinatura?: string;
+}
+const {
+  titulo = "Monte sua agência de marketing com", destaque = "IA.",
+  subtitulo = `Em ${encontros} encontros, você vai organizar o atendimento e as vendas, criar seu primeiro agente de IA e montar comigo o plano de marketing e a primeira campanha.`,
+  publico = "Para quem trabalha por conta própria, dirige uma agência ou cuida do marketing da empresa.",
+  apoio = "Fale comigo pelo WhatsApp para tirar dúvidas sobre a inscrição.",
+  legenda = "Exemplo simulado · Curso Método A.C.R.E.",
+  pergunta = "A IA vai me entregar o plano pronto?",
+  registros = ["Registrar a conversa", "Revisar a resposta da IA", "Planejar uma demonstração"],
+  assinatura = "Da conversa no Instagram à primeira campanha",
+} = Astro.props;
+const desenhos = [
+  "M7 5H4v22h20V5h-4M9 3h10v5H9zM9 17l3 3 7-7",
+  "M18 5H4v22h21V15M12 20l1-5L25 3l4 4-12 12zM22 6l4 4",
+  "M11 22c0-6-5-5-5-12a9 9 0 0 1 18 1c0 5-5 6-5 11zM12 26h6M14 29h2M15 21v-7l-3-3m3 3 3-3",
+];
+---
+<section class="aa-wrap aa-grid aa-hero" id="inicio">
+  <div class="aa-stack">
+    <div class="aa-byline">
+      <img src="/images/douglas-bust.webp" alt="" width="48" height="48" />
+      <p class="aa-label">{oferta.nome}<span>com {oferta.mentor}</span></p>
+    </div>
+    <h1 tabindex="-1">{titulo} <span>{destaque}<svg viewBox="0 0 78 12" aria-hidden="true"><path d="M2 9Q35 -1 76 4M15 11Q45 5 68 9"/></svg></span></h1>
+    <p>{subtitulo}</p>
+    <p class="aa-muted">{publico}</p>
+    <p class="aa-summary">De <s>{precoIntegral}</s> por <strong>{preco}</strong> <span>{resumo}</span></p>
+    <MentoriaCTA posicao="hero" apoio={apoio} />
+  </div>
+  <figure class="aa-sketch">
+    <div class="aa-paper">
+      <svg class="aa-clip" viewBox="0 0 32 74" aria-hidden="true"><path d="M23 24v31c0 18-21 18-21 0V15C2-2 30-2 30 15v37c0 10-14 10-14 0V18"/></svg>
+      <p class="aa-small">{legenda}</p>
+      <p class="aa-bubble">{pergunta}
+        <svg viewBox="0 0 38 40" aria-hidden="true"><path d="M5 19 8 2M15 23 29 10M19 33 36 30"/></svg>
+      </p>
+      <svg class="aa-trail" viewBox="0 0 84 270" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M58 3Q3 15 20 54Q26 67 78 67M18 50Q5 158 30 174T77 173M20 157Q12 249 76 251" stroke-dasharray="5 6"/>
+        <path d="m67 59 12 8-13 8m0 90 12 8-12 8m-1 61 12 9-14 7"/>
+      </svg>
+      <ol>{registros.map((registro, i) =>
+        <li><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d={desenhos[i]} /></svg>{registro}</li>
+      )}</ol>
+    </div>
+    <figcaption class="aa-small">{assinatura}</figcaption>
+  </figure>
+</section>

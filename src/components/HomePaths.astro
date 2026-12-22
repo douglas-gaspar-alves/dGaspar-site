@@ -51,10 +51,10 @@ const {
 	path03Text = "Projetos em andamento, criações e coisas que saíram do papel.",
 	path03Href = "#projetos",
 	path03Label = "Explore os projetos",
-	path04Title = "Consultorias",
-	path04Text = "Uma conversa individual para pensar caminhos de IA e automação para o seu contexto.",
-	path04Href = "/consultorias/",
-	path04Label = "Conhecer as consultorias",
+	path04Title = "Mentoria",
+	path04Text = "Sua mentoria para tirar do papel uma Agência Agentica.",
+	path04Href,
+	path04Label = "",
 	path05Title = "Serviços",
 	path05Text = "Criação de sites por proposta; instalação de n8n e implementações de IA em breve.",
 	path05Href = "#servicos",
@@ -80,7 +80,6 @@ const paths = [
 							<span class="sr-only">dGaspar</span>
 						</a>
 						<div class="header-actions">
-							<a class="button button-small button-light" href="https://lab.douglasgaspar.com/proxima-aula" target="_blank" rel="noreferrer">Próxima aula</a>
 							<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
 								<span class="menu-bar"></span>
 								<span class="menu-bar"></span>
@@ -94,7 +93,7 @@ const paths = [
 							<p class="menu-panel-label">{menuPrompt}</p>
 							<ul class="menu-paths">
 								{paths.map((path) => (
-									<li><a class="menu-path" href={path.href}><span class="menu-path-number">{path.number}</span><span class="menu-path-main"><span class="menu-path-title">{path.title}</span></span><span class="menu-path-action">{path.label}<b aria-hidden="true">↗</b></span></a></li>
+									<li>{path.href ? <a class="menu-path" href={path.href}><span class="menu-path-number">{path.number}</span><span class="menu-path-main"><span class="menu-path-title">{path.title}</span></span><span class="menu-path-action">{path.label}<b aria-hidden="true">↗</b></span></a> : <div class="menu-path menu-path-disabled"><span class="menu-path-number">{path.number}</span><span class="menu-path-main"><span class="menu-path-title">{path.title}</span><span class="menu-path-subtitle">{path.text}</span></span><span class="menu-path-action" aria-hidden="true"><b>↗</b></span></div>}</li>
 								))}
 							</ul>
 							<div class="menu-panel-foot">
@@ -107,7 +106,7 @@ const paths = [
 				<div class="paths-surface">
 					<div class="wrap" role="region" aria-label="Mapa do que faço">
 						<div class="section-title-row"><div><p class="eyebrow">{eyebrow}</p><h2 id="caminhos-title">{titleBefore}<br />{titleAfter} <em>{titleAccent}</em></h2></div><span class="section-index">{sectionIndex}</span></div>
-						<div class="path-list">{paths.map((path) => <a class="path-row" href={path.href}><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">{path.label}<b aria-hidden="true">↗</b></span></a>)}</div>
+						<div class="path-list">{paths.map((path) => path.href ? <a class="path-row" href={path.href}><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">{path.label}<b aria-hidden="true">↗</b></span></a> : <div class="path-row path-row-disabled"><span class="path-number">{path.number}</span><span class="path-main"><span class="path-title">{path.title}</span><span class="path-text">{path.text}</span></span><span class="path-action">Agência Agentica<b aria-hidden="true">↗</b></span></div>)}</div>
 					</div>
 				</div>
 			</section>

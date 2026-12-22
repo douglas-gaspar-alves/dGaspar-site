@@ -1,0 +1,95 @@
+---
+import MentoriaFicha from "./MentoriaFicha.astro";
+import { encontros, prazo, ultimo } from "../../lib/mentoria-aa";
+interface Props {
+  titulo?: string;
+  intro?: string;
+  preparo?: string;
+  itens?: { titulo: string; atividade: string; resultado: string }[];
+  nota?: string;
+  revisaoTitulo?: string;
+  revisaoTexto?: string;
+  legenda?: string;
+  ficha?: string;
+  campos?: { campo: string; valor: string }[];
+}
+const {
+  titulo = `Como funcionam os ${encontros} encontros?`,
+  intro = "Em cada encontro, eu faço uma demonstração e passo o controle para você. Entre os encontros, você testa o que montamos. Veja como trabalharíamos com um pedido de orçamento da sua empresa.",
+  preparo = "Separe duas conversas, uma que virou venda e outra que parou. Retire nomes, telefones e dados pessoais. Como preparação, recomendo o Guia de IA para Empreendedores.",
+  itens = [
+    {
+      titulo: "Escolher o primeiro trabalho da IA",
+      atividade: "Você me mostra como prepara um orçamento. Onde precisa procurar informações? O que costuma copiar de uma conversa para outra? Escolhemos uma tarefa para o agente e organizamos os acessos no Bitwarden.",
+      resultado: "um mapa dos acessos e uma tarefa bem definida, como identificar o que falta para preparar uma proposta.",
+    },
+    {
+      titulo: "Organizar as vendas no Deskcomm CRM",
+      atividade: "Montamos o caminho do pedido até a proposta. Você registra quem vai responder e quando retomar o contato. Depois, ensaiamos o que fazer se o cliente aceitar, desistir ou mandar a mesma mensagem duas vezes.",
+      resultado: "um roteiro de atendimento com as etapas da venda, os responsáveis e os prazos de retorno.",
+    },
+    {
+      titulo: "Criar e testar seu agente no n8n",
+      atividade: "Você ensina o agente a consultar a ficha do serviço e preparar uma resposta para sua revisão. Se o cliente não informou o prazo, o agente sugere que você pergunte para quando ele precisa da entrega.",
+      resultado: "as instruções do agente, o desenho da automação e nove testes, incluindo uma recusa e uma falha de consulta.",
+    },
+    {
+      titulo: "Montar o plano anual e a primeira campanha",
+      atividade: "Se o prazo trava a negociação, o que a campanha pode explicar antes do pedido? Usamos o Método A.C.R.E. para definir quem atrair, o que conta como conversão, como manter contato e o que analisar. No A.C.R.E. System, detalhamos o primeiro mês.",
+      resultado: "a primeira versão do plano anual e uma campanha para revisar, com mensagem, destino e uma forma de medir o resultado.",
+    },
+    {
+      titulo: "Conduzir um atendimento do início ao fim",
+      atividade: "Agora eu sou o cliente. Peço um orçamento e mudo o pedido no meio da conversa. Você conduz o atendimento, decide quando interromper a automação e confere se a equipe consegue assumir.",
+      resultado: `um registro do que já pode entrar em uso, do que ainda precisa de teste e do que acompanhar nos próximos ${prazo}.`,
+    },
+  ],
+  nota = "Trabalhamos com as ferramentas que você já tem. Se faltar algum acesso, fazemos o ensaio com dados fictícios e anotamos o que falta para usar o agente com clientes.",
+  revisaoTitulo = "O que aconteceu quando você colocou o agente à prova?",
+  revisaoTexto = `Voltamos a conversar ${prazo} depois do ${ultimo} encontro. Traga uma resposta que você aprovou, uma que precisou corrigir e uma pendência. Vamos ajustar as instruções e combinar o próximo teste.`,
+  legenda = "Caderno da mentoria · 7 fichas de trabalho",
+  ficha = "Meu agente e seus testes",
+  campos = [
+    { campo: "Pode consultar", valor: "Ficha do serviço" },
+    { campo: "Pode preparar", valor: "Perguntas para completar o orçamento" },
+    { campo: "Deve parar", valor: "Quando o cliente pede um prazo que a empresa ainda não confirmou" },
+  ],
+} = Astro.props;
+---
+<section class="aa-block aa-white" id="encontros">
+  <div class="aa-wrap">
+    <div class="aa-program-layout">
+      <div class="aa-guide aa-stack">
+        <h2 tabindex="-1">{titulo}</h2>
+        <p>{intro}</p>
+        <div class="aa-prep">
+          <h3>Antes do primeiro encontro</h3>
+          <p>{preparo}</p>
+        </div>
+      </div>
+      <ol class="aa-program">
+        {itens.map((item, i) => <li>
+          <div class="aa-stage">
+            <span class="aa-num">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{item.titulo}</h3>
+          </div>
+          <p>{item.atividade}</p>
+          <p class="aa-result"><strong>Você leva</strong> {item.resultado}</p>
+        </li>)}
+      </ol>
+    </div>
+    <div class="aa-after">
+      <figure class="aa-book aa-sheet aa-stack" data-aa-reveal>
+        <figcaption class="aa-label">{legenda}</figcaption>
+        <h3>{ficha}</h3>
+        <MentoriaFicha campos={campos} />
+      </figure>
+      <div class="aa-stack">
+        <p class="aa-label">Encontro extra de revisão · Bônus</p>
+        <h3>{revisaoTitulo}</h3>
+        <p>{revisaoTexto}</p>
+        <p class="aa-muted">{nota}</p>
+      </div>
+    </div>
+  </div>
+</section>
