@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && rm -rf dist && cp -r .cloudflare/output/v1/workers/default/assets dist",
     "preview": "astro preview",
     "astro": "astro",
     "test": "npm run build && vitest run",
