@@ -25,6 +25,7 @@
 | Destino de e-mail | `dst_pyj4thfr7c8henqc` | relatórios/alertas ao dono quando reclamar o projeto |
 | Relatório semanal | `rpt_fenb43qdtaex3me3` | segunda-feira 08:00 (America/Sao_Paulo) ao destino acima |
 | Alertas | `alr_eqxsexbxwrrdgk1g`, `alr_qawrx2z0mdf6s4rs` | queda de tráfego e sem dados (720 min) |
+| Alerta Web Vitals | `alr_3q4w3zjvcjj732rz` | LCP mobile acima de 2500 ms (p75, mínimo 30 amostras, janela de 7 dias) → e-mail do dono |
 
 Env vars que o código usa (nomes apenas): `AGENTFIRSTSTACK_API_KEY` (Pages Functions).
 
@@ -128,6 +129,54 @@ entra como receita se um webhook da Cakto (ou outro provedor) for ligado depois
 - Removidos: `src/components/GoogleAnalytics.astro`,
   `src/components/MetaPixel.astro`, `src/lib/analytics.ts` (IDs agora vivem no
   container de tags) e o teste antigo, substituído em `src/scripts/analytics.test.ts`.
+
+## Core Web Vitals (medido em 28/12/2026)
+
+- O tracker já relata LCP, INP (interações >40 ms) e CLS de cada carregamento
+  completo no beacon de engajamento; `verify` do site: instalado, recebendo
+  eventos, domínio verificado. Nenhuma outra ferramenta de velocidade foi
+  encontrada no código (sem Vercel Speed Insights, SpeedCurve ou script
+  `web-vitals`); nada foi removido.
+- **Dados reais dos visitantes**: ainda **0 page loads com vitals** no período
+  (o tracker entrou ao vivo poucas horas antes; a visita de teste é tráfego de
+  teste e sai dos relatórios). Com <30 amostras o p75 é só indicativo.
+  Pelo tráfego recente no GA4 importado (~10–16 pageviews/dia nos últimos
+  7–14 dias), volte a ler em **~1 semana** (início de janeiro/2027) para ter
+  30+ carregamentos no geral; o recorte mobile do alerta pode levar alguns
+  dias a mais. Confira com `GET /v1/sites/:id/web-vitals?breakdown=page` e
+  `?breakdown=device`.
+- **Alerta**: `alr_3q4w3zjvcjj732rz` — LCP mobile (p75 > 2500 ms, ≥30 amostras
+  em 7 dias) para o destino de e-mail `dst_pyj4thfr7c8henqc` (entrega após o
+  projeto ser reclamado). Site: `site_1zt4nkn6a20wjcsb`; env var (nome apenas):
+  `AGENTFIRSTSTACK_API_KEY`.
+- **Lab (28/12/2026, mobile)**: o endpoint `GET /v1/sites/:id/web-vitals/lab`
+  devolveu `503 upstream_rate_limited` em todas as tentativas (cota
+  compartilhada do PageSpeed Insights sem chave; o PSI direto também 429 e o
+  CrUX 403 sem chave). Como substituto rotulado, Lighthouse local (Chrome do
+  sistema, emulação mobile):
+  - `/` — score 80; LCP 2,9 s (faixa "precisa melhorar": limite bom 2,5 s);
+    CLS 0; TBT 530 ms; FCP 1,6 s. Oportunidade: dimensionar imagens
+    (economia estimada ~268 KiB / 300 ms).
+  - `/lab/` — score 86; LCP 1,6 s (bom); CLS 0; TBT 512 ms; FCP 1,6 s.
+  - `google_field` (CrUX) e `real_visitors` (AFS): **indisponíveis** nesta
+    leitura — CrUX sem chave/quota e visitantes reais ainda sem amostras.
+    Repetir `web-vitals/lab` quando a cota voltar para o trio lado a lado.
+- Correções propostas (**nenhuma alteração de código sem aprovação do dono**):
+  1. LCP da home: redimensionar as imagens do hero/retrato para o tamanho de
+     exibição (maior economia estimada do lab).
+  2. TBT alto nas duas páginas (~510–530 ms): auditar o JS inicial (GSAP +
+     scripts de medição) só depois que o INP real confirmar — TBT de lab é
+     apenas um indicativo.
+  3. CLS está zerado nas duas; nada a fazer por enquanto.
+
+## Serviços ainda não configurados
+
+- **Nenhum.** Tags (container `ctr_bmhdfcm7ksg5bnpc`, conversões de servidor
+  para plataformas de anúncio) e Sessão Replay (`rsite_y6c29vgfm0j6cc68`,
+  vinculado ao analytics) **já foram configurados na instalação completa de
+  28/12/2026** — a pergunta padrão sobre ativar tags/replay foi registrada
+  aqui para não ser refeita. O Comply (SOC 2) é o único serviço fora do escopo
+  de site e não foi configurado.
 
 ## Esperando o dono
 
