@@ -1,0 +1,97 @@
+---
+import { CHECKOUT_MONTHLY_URL } from "../lib/lab-checkout";
+
+// Upsell pós-cadastro gratuito do LAB (rota /lab/upsell/): uma oferta,
+// um público e uma ação — assinar o Criador por R$ 29,99/mês.
+// Sem fonte nova, sem teste ou prazo inventado: só o que já está confirmado
+// nas seções de planos e perguntas do LAB.
+const beneficios = [
+  "Trindade da IA",
+  "Método A.C.R.E.",
+  "Todos os espaços",
+  "Chat ilimitado",
+  "Acesso às aulas em grupo",
+];
+
+const tagline = "Um lugar para testar, aprender e evoluir junto com a comunidade.";
+const taglineWords = tagline.split(" ");
+const emailSubject = "dGaspar - [LAB] Detalhes de acesso";
+const encodedSubject = encodeURIComponent(emailSubject);
+const emailProviders = [
+  {
+    name: "Gmail",
+    url: `https://mail.google.com/mail/u/0/#search/${encodeURIComponent(`subject:"${emailSubject}"`)}`,
+    action: "Pesquisar mensagem",
+  },
+  {
+    name: "Outlook",
+    url: `https://outlook.live.com/mail/0/search?q=${encodedSubject}`,
+    action: "Pesquisar mensagem",
+  },
+  {
+    name: "Yahoo Mail",
+    url: `https://mail.yahoo.com/d/search/keyword=${encodedSubject}`,
+    action: "Pesquisar mensagem",
+  },
+  { name: "iCloud Mail", url: "https://www.icloud.com/mail/", action: "Abrir caixa de entrada" },
+  { name: "Proton Mail", url: "https://mail.proton.me/u/0/inbox", action: "Abrir caixa de entrada" },
+];
+---
+
+<section class="lab-section lab-upsell" aria-labelledby="lab-upsell-title">
+  <div class="lab-wrap">
+    <div class="lab-upsell-hero">
+      <p class="lab-kicker">Cadastro confirmado</p>
+      <h1 id="lab-upsell-title">Bem-vindo ao Lab,<br />nosso laboratório de <em>IA</em> e aprendizado contínuo.</h1>
+      <p class="lab-upsell-lead">Seu cadastro foi feito com sucesso. Com <strong>R$ 29,99 por mês</strong>, você tem acesso completo ao laboratório, com os replays das aulas ao vivo e tudo que está logo abaixo.</p>
+      <div class="lab-upsell-actions">
+        <a class="lab-button lab-button-accent" href={CHECKOUT_MONTHLY_URL}>Quero acesso completo por R$ 29,99/mês <span aria-hidden="true">→</span></a>
+        <a class="lab-inline-link" href="#lab-primeiros-passos">Seguir para os primeiros passos <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="lab-upsell-note">Cancele quando quiser: o acesso pago encerra e o gratuito continua.</p>
+    </div>
+
+    <p class="lab-upsell-tagline" data-lab-upsell-tagline aria-label={tagline}>
+      {taglineWords.map((word, i) => (
+        <span class="lab-upsell-word" style={`--lab-upsell-i:${i}`} aria-hidden="true">{word}{" "}</span>
+      ))}
+    </p>
+
+    <div class="lab-upsell-offer">
+      <h2 id="lab-upsell-offer-title">Veja o que você recebe por <em>R$ 29,99</em> por mês</h2>
+      <ul class="lab-upsell-list">
+        {beneficios.map((beneficio) => <li>{beneficio}</li>)}
+      </ul>
+      <a class="lab-button lab-button-accent" href={CHECKOUT_MONTHLY_URL}>Quero acesso completo por R$ 29,99/mês <span aria-hidden="true">→</span></a>
+    </div>
+
+    <section class="lab-upsell-onboarding" id="lab-primeiros-passos" aria-labelledby="lab-upsell-onboarding-title">
+      <p class="lab-kicker">Primeiro acesso</p>
+      <h2 id="lab-upsell-onboarding-title">Confirme seu acesso pelo e-mail</h2>
+      <p class="lab-upsell-onboarding-copy">Você recebeu um e-mail do WordPress para criar sua senha. Abra a mensagem, siga o link e escolha uma senha. Depois, volte para entrar na comunidade.</p>
+      <p class="lab-upsell-email-subject">Procure por <strong>{emailSubject}</strong></p>
+      <ol class="lab-upsell-steps">
+        <li><strong>Abra o e-mail de acesso</strong><span>Confira a caixa de entrada e, se não encontrar, veja também o spam.</span></li>
+        <li><strong>Troque sua senha</strong><span>Use o link da mensagem para escolher uma senha para o portal LAB.</span></li>
+        <li><strong>Entre na comunidade</strong><span>Depois da troca, acesse o LAB com o mesmo e-mail do cadastro.</span></li>
+      </ol>
+      <h3 class="lab-upsell-email-heading">Escolha sua caixa de e-mail</h3>
+      <div class="lab-upsell-email-options" aria-label="Provedores de e-mail">
+        {emailProviders.map((provider) => (
+          <a class="lab-upsell-email-link" href={provider.url} target="_blank" rel="noopener noreferrer">
+            <strong>{provider.name}</strong>
+            <span>{provider.action} <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <p class="lab-upsell-email-manual">
+        Usa um e-mail institucional ou outro provedor? Abra sua caixa de entrada como de costume e pesquise pelo assunto acima.
+      </p>
+      <a class="lab-button lab-button-outline lab-upsell-enter" href="https://lab.douglasgaspar.com/?fcom_action=auth">
+        Já troquei minha senha. Entrar no LAB <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </div>
+</section>
+
+<script src="../scripts/lab-upsell.ts"></script>

@@ -1,0 +1,23 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import LabHeader from "../../../components/LabHeader.astro";
+import LabUpsell from "../../../components/LabUpsell.astro";
+import LabFooter from "../../../components/LabFooter.astro";
+---
+
+<SiteLayout
+  title="Bem-vindo ao LAB dGaspar | Acesso completo por R$ 29,99/mês"
+  description="Seu cadastro gratuito no LAB foi confirmado. Conheça o acesso completo por R$ 29,99 por mês: todos os espaços, chat ilimitado e as aulas em grupo."
+  canonical="https://douglasgaspar.com/lab/upsell/"
+  themeColor="#0a0a14"
+  colorScheme="dark"
+  dataTheme="dark"
+  bodyClass="lab-page"
+  noindex
+  analytics={false}
+  recordSessions={false}
+>
+  <LabHeader slot="header" />
+  <LabUpsell />
+  <LabFooter slot="footer" />
+</SiteLayout>

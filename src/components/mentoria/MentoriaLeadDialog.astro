@@ -9,10 +9,12 @@ import { LEAD_API_URL } from "../../lib/whatsapp-lead";
   <div class="aa-lead-head">
     <p class="aa-lead-kicker">Mentoria Agência Agêntica</p>
     <h2 id="aa-lead-title">Antes de abrir a conversa</h2>
-    <p class="aa-lead-lead" id="aa-lead-lead">Deixe seu nome, e-mail e WhatsApp. Em seguida a conversa abre no WhatsApp já com você identificado.</p>
+    <p class="aa-lead-lead" id="aa-lead-lead">Responda algumas perguntas rápidas. No final, você segue para o WhatsApp.</p>
     <button type="button" class="aa-lead-close" data-aa-lead-close aria-label="Fechar formulário">×</button>
   </div>
   <form class="aa-lead-form" data-aa-lead-form action={LEAD_API_URL} method="post" novalidate>
+    <p class="aa-lead-progress" data-aa-lead-progress>Passo 1 de 3</p>
+    <section class="aa-lead-step" data-aa-lead-step="1">
     <div class="aa-lead-field">
       <label for="aa-lead-nome">Nome <span class="req">*</span></label>
       <input id="aa-lead-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required minlength="3" maxlength="200" />
@@ -25,10 +27,27 @@ import { LEAD_API_URL } from "../../lib/whatsapp-lead";
       <label for="aa-lead-whatsapp">WhatsApp <span class="req">*</span></label>
       <input id="aa-lead-whatsapp" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(22) 99999-9999" required maxlength="32" />
     </div>
+    </section>
+    <section class="aa-lead-step" data-aa-lead-step="2" hidden>
+      <fieldset class="aa-lead-options"><legend>Tem um CRM?</legend>
+        <label><input type="radio" name="crm" value="sim" required /> Sim</label>
+        <div class="aa-lead-field" data-aa-crm-name hidden><label for="aa-lead-crm-name">Qual é o nome?</label><input id="aa-lead-crm-name" name="crm_nome" type="text" maxlength="120" /></div>
+        <label><input type="radio" name="crm" value="nao" /> Não</label>
+        <label><input type="radio" name="crm" value="nao_sei" /> Não sei o que é um CRM</label>
+      </fieldset>
+      <p class="aa-lead-explanation" data-aa-crm-explanation hidden>CRM é uma ferramenta que reúne os contatos e ajuda a acompanhar conversas e oportunidades de venda.</p>
+    </section>
+    <section class="aa-lead-step" data-aa-lead-step="3" hidden>
+      <fieldset class="aa-lead-options"><legend>Tem alguma agência ou profissional de marketing na sua equipe?</legend>
+        <label><input type="radio" name="equipe_marketing" value="sim" required /> Sim</label>
+        <label><input type="radio" name="equipe_marketing" value="nao" /> Não</label>
+      </fieldset>
+    </section>
     <p class="aa-lead-status" data-aa-lead-status role="alert" tabindex="-1" hidden></p>
-    <button type="submit" class="button button-primary aa-lead-submit" data-aa-lead-submit>
-      <img src="/images/icons/whatsapp.svg" alt="" width="23" height="23" />
-      Falar no WhatsApp
+    <button type="button" class="aa-lead-back" data-aa-lead-back hidden>Voltar</button>
+    <button type="submit" class="button aa-lead-submit" data-aa-lead-submit disabled>
+      <img hidden src="/images/icons/whatsapp.svg" alt="" width="23" height="23" />
+      <span>Continuar</span>
     </button>
     <p class="aa-lead-note">Ao continuar, você concorda com o uso destes dados para este atendimento, conforme a <a href="/privacidade/">Política de Privacidade</a>.</p>
   </form>

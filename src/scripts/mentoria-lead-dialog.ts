@@ -16,6 +16,10 @@ const form = dialog?.querySelector<HTMLFormElement>("[data-aa-lead-form]");
 const statusNode = dialog?.querySelector<HTMLElement>("[data-aa-lead-status]");
 const submitButton = dialog?.querySelector<HTMLButtonElement>("[data-aa-lead-submit]");
 const phoneInput = form?.querySelector<HTMLInputElement>('[name="telefone"]');
+const steps = [...(form?.querySelectorAll<HTMLElement>("[data-aa-lead-step]") ?? [])];
+const progress = form?.querySelector<HTMLElement>("[data-aa-lead-progress]");
+const backButton = form?.querySelector<HTMLButtonElement>("[data-aa-lead-back]");
+let currentStep = 1;
 let posicao = "";
 let fallbackHref = "";
 let sending = false;
@@ -48,18 +52,60 @@ phoneInput?.addEventListener("input", () => {
 	phoneInput.setSelectionRange(nextCursor, nextCursor);
 });
 
-function showStatus(message: string) {
-	if (!statusNode) return;
-	statusNode.hidden = false;
-	statusNode.textContent = message;
-	statusNode.focus();
-}
-
 function openWhatsApp(nome: string) {
 	const url = buildWhatsappUrl(nome);
 	const opened = window.open(url, "_blank", "noopener");
 	if (!opened) window.location.assign(url);
 }
+
+function readLead(form: HTMLFormElement) {
+	const data = new FormData(form);
+	const value = (key: string) => String(data.get(key) ?? "").trim();
+	const crm = value("crm");
+	return {
+		nome: value("nome"), email: value("email"), whatsapp: value("telefone"), posicao,
+		crm, crm_nome: crm === "sim" ? value("crm_nome") : "",
+		equipe_marketing: value("equipe_marketing"),
+	};
+}
+
+function stepComplete(input: ReturnType<typeof readLead>) {
+	if (leadValidationError(input)) return false;
+	if (currentStep === 1) return true;
+	if (!input.crm || (input.crm === "sim" && !input.crm_nome)) return false;
+	return currentStep === 2 || Boolean(input.equipe_marketing);
+}
+
+function updateControls() {
+	if (!form || !submitButton) return;
+	const input = readLead(form);
+	const nameField = form.querySelector<HTMLElement>("[data-aa-crm-name]");
+	const explanation = form.querySelector<HTMLElement>("[data-aa-crm-explanation]");
+	const nameInput = form.querySelector<HTMLInputElement>('[name="crm_nome"]');
+	if (nameField) nameField.hidden = input.crm !== "sim";
+	if (nameInput) nameInput.required = input.crm === "sim";
+	if (explanation) explanation.hidden = input.crm !== "nao_sei";
+	submitButton.disabled = sending || !stepComplete(input);
+	if (backButton) backButton.disabled = sending;
+}
+
+function showStep(step: number) {
+	currentStep = step;
+	steps.forEach((node) => { node.hidden = Number(node.dataset.aaLeadStep) !== step; });
+	if (progress) progress.textContent = `Passo ${step} de 3`;
+	if (backButton) backButton.hidden = step === 1;
+	if (submitButton) {
+		submitButton.querySelector("span")!.textContent = step === 3 ? "Falar no WhatsApp" : "Continuar";
+		submitButton.querySelector("img")!.hidden = step !== 3;
+	}
+	updateControls();
+	const active = steps[step - 1];
+	(active.querySelector<HTMLInputElement>("input:checked") ?? active.querySelector("input"))?.focus();
+}
+
+form?.addEventListener("input", updateControls);
+form?.addEventListener("change", updateControls);
+backButton?.addEventListener("click", () => showStep(currentStep - 1));
 
 // Sem JavaScript (ou sem <dialog>) o href wa.me original continua funcionando;
 // com JS intercepta-se o clique e o popup abre no lugar.
@@ -72,7 +118,7 @@ document.querySelectorAll<HTMLAnchorElement>("[data-aa-lead-open]").forEach((lin
 		trackAA("aa_lead_open", { position: posicao });
 		try {
 			dialog.showModal();
-			form?.querySelector<HTMLInputElement>('[name="nome"]')?.focus();
+			showStep(currentStep);
 		} catch {
 			window.location.assign(fallbackHref);
 		}
@@ -87,19 +133,16 @@ dialog?.addEventListener("click", (event) => {
 form?.addEventListener("submit", (event) => {
 	event.preventDefault();
 	if (!form || sending) return;
-	const getString = (name: string) => form.querySelector<HTMLInputElement>(`[name="${name}"]`)?.value ?? "";
-	const input = { nome: getString("nome"), whatsapp: getString("telefone"), email: getString("email"), posicao };
-	for (const field of form.querySelectorAll("input")) field.removeAttribute("aria-invalid");
-	const validationError = leadValidationError(input);
-	if (validationError) {
-		form.querySelector(`[name="${validationError.field === "whatsapp" ? "telefone" : validationError.field}"]`)?.setAttribute("aria-invalid", "true");
-		showStatus(validationError.message);
+	const input = readLead(form);
+	if (!stepComplete(input)) return;
+	if (currentStep < 3) {
+		showStep(currentStep + 1);
 		return;
 	}
 
 	sending = true;
 	form.setAttribute("aria-busy", "true");
-	if (submitButton) submitButton.disabled = true;
+	updateControls();
 	statusNode!.hidden = false;
 	statusNode!.textContent = "Registrando seus dados e abrindo o WhatsApp…";
 
@@ -111,10 +154,8 @@ form?.addEventListener("submit", (event) => {
 		signal: controller.signal,
 		headers: { "Content-Type": "application/json", "X-Whatsapp-Lead": "1", Accept: "application/json" },
 		body: JSON.stringify({
-			nome: input.nome.trim(),
-			email: input.email.trim().toLowerCase(),
-			whatsapp: input.whatsapp,
-			posicao: input.posicao,
+			...input,
+			email: input.email.toLowerCase(),
 			origem: window.location.href,
 		}),
 	}).then(async (response) => {
@@ -124,7 +165,10 @@ form?.addEventListener("submit", (event) => {
 		trackAA("aa_lead_submit", { position: posicao, resultado: "falha" });
 	}).finally(() => {
 		clearTimeout(timer);
-		// Fail-open: validado o formulário, a conversa abre com ou sem registro.
+		sending = false;
+		form.removeAttribute("aria-busy");
+		statusNode!.hidden = true;
+		updateControls();
 		openWhatsApp(input.nome);
 	});
 });
