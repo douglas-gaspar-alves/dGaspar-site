@@ -1,7 +1,7 @@
 ---
 import {
 	SIGNUP_MEMBER_URL,
-	SIGNUP_WEBHOOK_URL,
+	SIGNUP_API_URL,
 } from "../lib/lab-signup";
 
 // Modal de cadastro gratuito do LAB, aberto pelos CTAs com data-lab-signup-open.
@@ -18,7 +18,7 @@ import {
   <form
     class="lab-signup-form"
     data-lab-signup-form
-    action={SIGNUP_WEBHOOK_URL}
+    action={SIGNUP_API_URL}
     method="POST"
     enctype="multipart/form-data"
     novalidate

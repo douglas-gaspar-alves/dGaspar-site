@@ -5,18 +5,11 @@
 // O membro define a própria senha pelo "Perdeu a senha?" do portal,
 // recebendo o link por e-mail. Cadastro não autentica automaticamente.
 
-/**
- * Webhook de entrada do FluentCommunity (cadastro gratuito no LAB).
- * A documentação trata esta URL como senha: ela fica visível no HTML do
- * formulário, então trate vazamentos como comprometimento do webhook.
- */
-export const SIGNUP_WEBHOOK_URL = "https://lab.douglasgaspar.com/?fcom_action=incoming_webhook&webhook=6974ed52563aa25d2ccf16cd26997770e29ff48a9d26241e1eba7f8163b71b4b";
-
 /** Ponte same-origin: nenhuma credencial ou senha interna chega ao navegador. */
 export const SIGNUP_API_URL = "/api/lab/signup";
 
-/** Primeiros passos do LAB — destino após a confirmação do webhook. */
-export const SIGNUP_SUCCESS_URL = "https://lab.douglasgaspar.com/space/geral-sk/page/primeiros-passos";
+/** Upsell mostrado somente após confirmação explícita do endpoint de cadastro. */
+export const SIGNUP_SUCCESS_URL = "https://douglasgaspar.com/lab/upsell/";
 
 /** Portal do FluentCommunity, tela de login/acesso de quem já é membro. */
 export const SIGNUP_MEMBER_URL = "https://lab.douglasgaspar.com/?fcom_action=auth";

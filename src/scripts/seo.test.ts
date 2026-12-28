@@ -22,12 +22,11 @@ describe("descoberta das páginas públicas", () => {
     expect(publicFile("robots.txt")).not.toContain("Disallow:");
   });
 
-  it("mantém a oferta pendente e as páginas pós-conversão fora do índice", () => {
+  it("mantém a oferta pendente e a página de upsell pós-cadastro fora do índice", () => {
     expect(source("pages/consultorias/agente-de-ia-pessoal.astro")).toMatch(/\snoindex\s/);
-    expect(source("pages/lab/obrigado.astro")).toMatch(/\snoindex\s/);
-    expect(source("pages/lab/bem-vindo.astro")).toMatch(/\snoindex\s/);
-    expect(source("pages/lab/bem-vindo.astro")).toContain('canonical="https://douglasgaspar.com/lab/bem-vindo/"');
-    expect(source("lib/lab-signup.ts")).toContain('"https://lab.douglasgaspar.com/space/geral-sk/page/primeiros-passos"');
+    expect(source("pages/lab/upsell/index.astro")).toMatch(/\snoindex\s/);
+    expect(source("pages/lab/upsell/index.astro")).toContain('canonical="https://douglasgaspar.com/lab/upsell/"');
+    expect(source("lib/lab-signup.ts")).toContain('"https://douglasgaspar.com/lab/upsell/"');
   });
 
   it("gera um grafo legível por máquina com URLs canônicas e JSON seguro", () => {

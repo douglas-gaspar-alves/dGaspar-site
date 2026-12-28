@@ -4,9 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	buildPayload,
 	postSignup,
+	SIGNUP_API_URL,
 	SIGNUP_MEMBER_URL,
 	SIGNUP_SUCCESS_URL,
-	SIGNUP_WEBHOOK_URL,
 	validateSignup,
 } from "../lib/lab-signup";
 
@@ -96,11 +96,14 @@ describe("modal de cadastro nos componentes do LAB", () => {
 		expect(modal).toContain('href={SIGNUP_MEMBER_URL}>Já sou membro.');
 	});
 
-	it("envia o cadastro diretamente para o webhook de criação de conta por formulário", () => {
+	it("envia o cadastro à ponte same-origin por formulário multipart", () => {
 		const modal = component("LabSignupModal");
-		expect(SIGNUP_WEBHOOK_URL).toContain("lab.douglasgaspar.com/?fcom_action=incoming_webhook&webhook=");
-		expect(modal).toContain('action={SIGNUP_WEBHOOK_URL}');
+		expect(SIGNUP_API_URL).toBe("/api/lab/signup");
+		expect(modal).toContain('action={SIGNUP_API_URL}');
 		expect(modal).toContain('method="POST"');
+		expect(modal).toContain('enctype="multipart/form-data"');
+		expect(modal).toContain('name="first_name"');
+		expect(modal).toContain('name="last_name"');
 		expect(modal).not.toContain('data-success-url');
 		expect(script).toContain("HTMLFormElement.prototype.submit.call(form)");
 		expect(script).not.toContain("postSignup");
@@ -117,8 +120,8 @@ describe("modal de cadastro nos componentes do LAB", () => {
 });
 
 describe("primeiro acesso", () => {
-	it("mantém a orientação de definir senha no portal e o destino externo confirmado", () => {
+	it("mantém a orientação de definir senha no portal e redireciona ao upsell", () => {
 		expect(component("LabSignupModal")).toContain("Perdeu a senha");
-		expect(SIGNUP_SUCCESS_URL).toBe("https://lab.douglasgaspar.com/space/geral-sk/page/primeiros-passos");
+		expect(SIGNUP_SUCCESS_URL).toBe("https://douglasgaspar.com/lab/upsell/");
 	});
 });

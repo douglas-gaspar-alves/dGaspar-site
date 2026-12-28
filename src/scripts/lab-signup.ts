@@ -1,5 +1,6 @@
 // Modal do LAB: valida os campos e envia o cadastro por POST nativo
-// (multipart/form-data) ao webhook de entrada do FluentCommunity.
+// (multipart/form-data) à ponte same-origin, que encaminha ao FluentCommunity
+// e redireciona ao upsell após a resposta de sucesso.
 // A máscara do WhatsApp mantém a apresentação atual; o campo enviado é telefone.
 
 import {

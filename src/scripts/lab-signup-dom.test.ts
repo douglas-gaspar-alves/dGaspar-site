@@ -5,7 +5,7 @@ const valid = { nome: "Pessoa Teste", telefone: "22987654321", email: "test@exam
 
 beforeEach(async () => {
 	vi.resetModules();
-	document.body.innerHTML = `<dialog data-lab-signup-modal><form data-lab-signup-form action="https://webhook.douglasgaspar.com/webhook/criar-conta-lab-free" method="POST"><input name="nome"><input name="email"><input name="telefone"><input type="checkbox" name="aceite_termos"><p data-lab-signup-status tabindex="-1" hidden></p><button data-lab-signup-submit>Cadastrar</button></form></dialog>`;
+	document.body.innerHTML = `<dialog data-lab-signup-modal><form data-lab-signup-form action="/api/lab/signup" method="POST" enctype="multipart/form-data"><input name="nome"><input name="email"><input name="first_name"><input name="last_name"><input name="telefone"><input type="checkbox" name="aceite_termos"><p data-lab-signup-status tabindex="-1" hidden></p><button data-lab-signup-submit>Cadastrar</button></form></dialog>`;
 	window.umami = { track: vi.fn() };
 	document.querySelector("dialog")?.setAttribute("open", "");
 	await import("./lab-signup");
@@ -31,7 +31,8 @@ describe("comportamento do formulário gratuito", () => {
 		fill(); submit(); submit();
 		expect(nativeSubmit).toHaveBeenCalledTimes(1);
 		expect(form().method).toBe("post");
-		expect(form().action).toContain("webhook.douglasgaspar.com/webhook/criar-conta");
+		expect(form().action).toContain("/api/lab/signup");
+		expect(form().enctype).toBe("multipart/form-data");
 		const data = new FormData(form());
 		expect(data.get("nome")).toBe(valid.nome);
 		expect(data.get("telefone")).toBe(valid.telefone);
