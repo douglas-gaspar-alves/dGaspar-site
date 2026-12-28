@@ -59,15 +59,19 @@ Sem Plausible, DataFast, PostHog, Clarity ou Hotjar no código.
 - **GA4**: mesmo ID `G-739P03GM5K` agora disparado pelo container de tags
   (`sign_up`, `generate_lead`, `begin_checkout` como eventos padrão). O snippet
   `gtag.js` fixo saiu do layout para não contar duas vezes — a propriedade GA4
-  continua recebendo tudo. Histórico diário: importação pendente de exportação
-  (ver "Esperando o dono").
+  continua recebendo tudo. **Histórico importado** via Data API (Composio,
+  leitura): totais diários (604 dias), páginas (2873 linhas), fontes (903),
+  países (984) e dispositivos (779) — imports
+  `imp_sg90smkd2egarspz`, `imp_696ewfe7jg358gwz`, `imp_cjg7qvwbxcr62ke7`,
+  `imp_zf58xcjdycxhadsd`, `imp_3gw2tetsstv3mqtc`.
 - **Meta**: mesmo pixel `1470769825003164` agora pelo container (`Lead`,
   `CompleteRegistration`, `InitiateCheckout`). Snippet `fbq` fixo removido pelo
   mesmo motivo; o dataset continua recebendo. Token da Conversions API: pendente.
 - **Pepy**: **não foi tocado** — script e recorder continuam instalados
-  coletando, para comparar com o AgentFirstStack (`imports/compare`) quando a
-  importação do histórico entrar. Gravações antigas não migram (só o replay
-  novo grava a partir de agora).
+  coletando. O histórico dele ainda **não** foi importado: a API pede login
+  (`401`) e o navegador real do dono estava desconectado na instalação
+  (o navegador do app não tem login) — ver "Esperando o dono". Gravações
+  antigas não migram (só o replay novo grava a partir de agora).
 - **Bots Cloudflare**: medição existente mantida; o middleware agora também
   reporta crawlers ao AgentFirstStack (`POST /crawls`, somente User-Agents do
   prefilter oficial).
@@ -119,6 +123,8 @@ entra como receita se um webhook da Cakto (ou outro provedor) for ligado depois
 - `src/lib/agentfirststack.ts` — IDs públicos + envio de eventos de servidor.
 - `functions/api/lab/signup.ts`, `functions/api/whatsapp-lead.ts` — eventos de servidor.
 - `functions/_middleware.ts` — crawlers ao AgentFirstStack (fire-and-forget).
+- `package.json` — script `build` copia os assets do adapter para `dist/`
+  (o build do Pages exige esse diretório; sem isso o deploy falha).
 - Removidos: `src/components/GoogleAnalytics.astro`,
   `src/components/MetaPixel.astro`, `src/lib/analytics.ts` (IDs agora vivem no
   container de tags) e o teste antigo, substituído em `src/scripts/analytics.test.ts`.
@@ -132,10 +138,12 @@ entra como receita se um webhook da Cakto (ou outro provedor) for ligado depois
 3. **Meta**: `access_token` em Events Manager > dataset > Settings >
    Conversions API > Generate access token (e `test_event_code` na aba Test
    events, para o teste de servidor da Meta). Sem ele, só o pixel de navegador.
-4. **Histórico GA4/Pepy**: exportar os relatórios diários (GA4: relatório com a
-   dimensão Data, baixar CSV; Pepy: exportação/estatísticas do site) ou reabrir
-   o navegador para exportarmos — a tentativa de 28/12/2026 encontrou o
-   navegador real desconectado. Sem isso, o `imports/compare` fica sem base.
+4. **Histórico do Pepy**: no Pepy, abrir o site `douglasgaspar.com`, escolher
+   o maior período disponível e exportar as estatísticas (visitantes por dia,
+   páginas, fontes, países, dispositivos) para CSV na pasta do projeto; ou
+   reabrir o Chrome com a extensão browse ligada e pedir a exportação aqui.
+   O GA4 já foi importado (Composio/Data API). Falta também deixar 3 dias de
+   coleta paralela para o `imports/compare` do GA4 poder dizer "close".
 5. **Chave reserva**: criar outra chave na dashboard após reclamar e guardá-la
    no gerenciador de senhas (não a criamos sem destino seguro para o valor).
 6. **Cakto** (opcional): se quiser receita no analytics, ligar o webhook da
@@ -143,7 +151,28 @@ entra como receita se um webhook da Cakto (ou outro provedor) for ligado depois
 7. Remover Pepy/recorder e os destinos antigos **só depois** que o dono aprovar
    e o `imports/compare` disser que os números batem.
 
-## Testes
+## Testes (28/12/2026)
 
-- Build + `astro check` + `src/scripts/analytics.test.ts`: ver a conversa de
-  instalação (atualizado ao final da execução).
+- `astro check`: 0 erros. `src/scripts/analytics.test.ts`: 5/5.
+- Suíte completa: 172 passaram, 10 falharam em arquivos não relacionados
+  (`hero-scene`, `lab-obrigado` — RED já documentado na sitespec 0006 —,
+  `lab-page`, `mentoria-aa`, `next-class`); nenhuma toca esta mudança.
+- Deploy: push na `main` → Cloudflare Pages. O build do Pages falhava com
+  `Output directory "dist" not found` (o adapter atual escreve em
+  `.cloudflare/output`); o script `build` agora copia os assets para `dist/`.
+- Setup test (`POST /v1/setup/test`): **passed** — 6 passed, 1 skipped
+  (plataformas de anúncio sem token). E-mail de teste enviado/recebido/lido.
+- Visita no navegador (`?afsa_debug=1&afsr=1`): **passed** — pageviews em
+  `/`, `/consultorias/`, `/lab/`; os 7 eventos do plano chegaram
+  (`booking_submit`, `lab_signup_submit`, `checkout_begin`, `whatsapp_click`,
+  `booking_open_click`, `lab_signup_open`, `lab_checkout_open`); nenhum
+  evento de anúncio real; sessão de replay `rs_pkps164vjtdr6rs9` gravada.
+  Os submits foram disparados vazios/inválidos de propósito (sem criar conta
+  no FluentCommunity nem gerar lead real). `email_click`, `lab_signup_complete`
+  e `aa_lead_submit` foram contados com eventos de servidor `debug: true`
+  (o clique `mailto:` nunca é clicado num navegador de teste).
+- Crawlers: requisição com User-Agent GPTBot ao vivo → 1 hit `ai_training`
+  em `GET /v1/sites/:id/crawlers`.
+- Setup check (`GET /v1/setup`): **`ready: true`** — 30/30 (27 ok, 2 avisos
+  — histórico do Pepy pendente e comparação GA4 aguardando dias paralelos —
+  e o claim link aberto aguardando o dono).
