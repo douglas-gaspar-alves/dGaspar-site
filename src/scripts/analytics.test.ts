@@ -2,85 +2,66 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_GA_MEASUREMENT_ID,
-  DEFAULT_META_PIXEL_ID,
-  GA_MEASUREMENT_ID,
-  META_PIXEL_ID,
-} from "../lib/analytics";
+  AFS_ANALYTICS_SITE_ID,
+  AFS_CONTAINER_ID,
+  AFS_EDGE_HOST,
+} from "../lib/agentfirststack";
 
-// Suíte da medição GA4 — cobre o contrato entre a lib, o componente, o layout
-// e o HTML compilado. O snippet só pode existir com um ID válido e precisa
-// continuar desligável nas páginas que não devem rastrear.
+// Suíte da medição AgentFirstStack — cobre o contrato entre a lib, o
+// componente, o layout e o HTML compilado. GA4 e Meta Pixel são carregados
+// pelo container de tags (mesmos IDs de antes); os snippets fixos saíram
+// para não disparar duas vezes. As páginas com `analytics={false}` seguem
+// sem medição alguma.
 
 const source = (relative: string) => readFileSync(fileURLToPath(new URL(relative, import.meta.url)), "utf8");
 const exists = (relative: string) => existsSync(fileURLToPath(new URL(relative, import.meta.url)));
 
-const homeBuilt = "../../dist/index.html";
+// O adapter Cloudflare atual escreve o HTML em .cloudflare/output (assets do Worker).
+const homeBuilt = "../../.cloudflare/output/v1/workers/default/assets/index.html";
+const upsellBuilt = "../../.cloudflare/output/v1/workers/default/assets/lab/upsell/index.html";
 const buildReady = "build de produção pendente — rode `npm run build`";
 
-describe("medição GA4 do site", () => {
-  it("expõe o ID de métricas do fluxo web de douglasgaspar.com", () => {
-    expect(DEFAULT_GA_MEASUREMENT_ID).toBe("G-739P03GM5K");
-    // sem PUBLIC_GA_MEASUREMENT_ID no ambiente de teste, vale o padrão
-    expect(GA_MEASUREMENT_ID).toBe(DEFAULT_GA_MEASUREMENT_ID);
+describe("medição AgentFirstStack do site", () => {
+  it("expõe o site, o container e o domínio first-party do projeto", () => {
+    expect(AFS_ANALYTICS_SITE_ID).toBe("site_1zt4nkn6a20wjcsb");
+    expect(AFS_CONTAINER_ID).toBe("ctr_bmhdfcm7ksg5bnpc");
+    expect(AFS_EDGE_HOST).toBe("edge.douglasgaspar.com");
   });
 
-  it("carrega o gtag.js assíncrono e configura a propriedade", () => {
-    const component = source("../components/GoogleAnalytics.astro");
-    expect(component).toContain("https://www.googletagmanager.com/gtag/js?id=");
-    expect(component).toContain(`gtag("config","\${safeId}")`);
-    expect(component).toContain("window.dataLayer=window.dataLayer||[]");
-    // sem ID válido o componente não emite nada
-    expect(component).toContain("{safeId && (");
+  it("carrega tags e analytics do próprio domínio, tags primeiro", () => {
+    const component = source("../components/AgentFirstStack.astro");
+    expect(component).toContain("https://${AFS_EDGE_HOST}/_t/c/${AFS_CONTAINER_ID}.js");
+    expect(component).toContain("https://${AFS_EDGE_HOST}/_a/s.js");
+    expect(component).toContain("data-site={AFS_ANALYTICS_SITE_ID}");
+    expect(component.indexOf("/_t/c/")).toBeLessThan(component.indexOf("/_a/s.js"));
   });
 
   it("injeta a medição no head do layout com opt-out por página", () => {
     const layout = source("../layouts/SiteLayout.astro");
-    expect(layout).toContain('import GoogleAnalytics from "../components/GoogleAnalytics.astro"');
-    expect(layout).toContain("analytics && <GoogleAnalytics />");
+    expect(layout).toContain('import AgentFirstStack from "../components/AgentFirstStack.astro"');
+    expect(layout).toContain("analytics && <AgentFirstStack />");
     expect(layout).toContain("analytics = true,");
     expect(layout).toContain("analytics?: boolean;");
+    expect(layout).not.toContain("GoogleAnalytics");
+    expect(layout).not.toContain("MetaPixel");
   });
 
-  it("publica o snippet no HTML compilado da Home", () => {
-    // SPECSFY: NFR-001
+  it("publica os snippets first-party no HTML compilado da Home, sem os snippets antigos", () => {
     expect(exists(homeBuilt), buildReady).toBe(true);
     const html = source(homeBuilt);
-    expect(html).toContain("https://www.googletagmanager.com/gtag/js?id=G-739P03GM5K");
-    expect(html).toContain(`gtag("config","G-739P03GM5K")`);
-    // o carregador não pode bloquear a renderização
-    expect(html).toMatch(/<script[^>]+async[^>]+googletagmanager\.com\/gtag\/js/);
-  });
-});
-
-describe("Pixel da Meta no site", () => {
-  it("expõe o ID do Pixel HubWeb", () => {
-    expect(DEFAULT_META_PIXEL_ID).toBe("1470769825003164");
-    expect(META_PIXEL_ID).toBe(DEFAULT_META_PIXEL_ID);
+    expect(html).toContain(`https://edge.douglasgaspar.com/_t/c/ctr_bmhdfcm7ksg5bnpc.js`);
+    expect(html).toContain(`https://edge.douglasgaspar.com/_a/s.js`);
+    expect(html).toContain(`data-site="site_1zt4nkn6a20wjcsb"`);
+    expect(html).not.toContain("googletagmanager.com/gtag/js");
+    expect(html).not.toContain("connect.facebook.net/en_US/fbevents.js");
   });
 
-  it("inicializa o Pixel e dispara PageView sem emitir snippet sem ID", () => {
-    const component = source("../components/MetaPixel.astro");
-    expect(component).toContain("https://connect.facebook.net/en_US/fbevents.js");
-    expect(component).toContain('fbq("init","${safeId}")');
-    expect(component).toContain('fbq("track","PageView")');
-    expect(component).toContain("www.facebook.com/tr?id=");
-    expect(component).toContain("ev=PageView");
-    expect(component).toContain("{safeId && (");
-  });
-
-  it("injeta o Pixel no mesmo opt-out do layout", () => {
-    const layout = source("../layouts/SiteLayout.astro");
-    expect(layout).toContain('import MetaPixel from "../components/MetaPixel.astro"');
-    expect(layout).toContain("analytics && <MetaPixel />");
-  });
-
-  it("publica o PageView no HTML compilado da Home", () => {
-    expect(exists(homeBuilt), buildReady).toBe(true);
-    const html = source(homeBuilt);
-    expect(html).toContain("https://connect.facebook.net/en_US/fbevents.js");
-    expect(html).toContain('fbq("init","1470769825003164")');
-    expect(html).toContain('fbq("track","PageView")');
-    expect(html).toContain("https://www.facebook.com/tr?id=1470769825003164&amp;ev=PageView&amp;noscript=1");
+  it("não publica medição na página de pós-compra (analytics={false})", () => {
+    expect(exists(upsellBuilt), buildReady).toBe(true);
+    const html = source(upsellBuilt);
+    expect(html).not.toContain("edge.douglasgaspar.com/_t/c/");
+    expect(html).not.toContain("edge.douglasgaspar.com/_a/s.js");
+    expect(html).not.toContain("googletagmanager.com/gtag/js");
+    expect(html).not.toContain("connect.facebook.net/en_US/fbevents.js");
   });
 });

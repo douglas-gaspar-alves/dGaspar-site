@@ -1,13 +1,16 @@
 import { buildLeadPayload, leadValidationError, validateLeadPosicao } from "../../src/lib/whatsapp-lead";
+import { sendAfsAnalyticsEvent } from "../../src/lib/agentfirststack";
 
 interface LeadEnv {
 	DESKCOMM_LEAD_WEBHOOK_URL?: string;
 	DESKCOMM_LEAD_WEBHOOK_SECRET?: string;
+	AGENTFIRSTSTACK_API_KEY?: string;
 }
 
 interface LeadContext {
 	request: Request;
 	env: LeadEnv;
+	waitUntil?: (promise: Promise<unknown>) => void;
 }
 
 const LIMIT = 8192;
@@ -44,7 +47,7 @@ async function deskcommSignature(body: string, secret: string): Promise<string> 
 	return Array.from(new Uint8Array(signature), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-export const onRequest = async ({ request, env }: LeadContext): Promise<Response> => {
+export const onRequest = async ({ request, env, waitUntil }: LeadContext): Promise<Response> => {
 	if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
 	const origin = new URL(request.url).origin;
 	if (request.headers.get("origin") !== origin || request.headers.get("X-Whatsapp-Lead") !== "1") return reply(403);
@@ -74,6 +77,21 @@ export const onRequest = async ({ request, env }: LeadContext): Promise<Response
 			redirect: "manual",
 			signal: controller.signal,
 		});
+		if (response.status === 200) {
+			// Lead registrado no Deskcomm (a página da mentoria não carrega
+			// tracker por decisão explícita do layout); só a posição validada.
+			sendAfsAnalyticsEvent(
+				env.AGENTFIRSTSTACK_API_KEY,
+				{
+					name: "aa_lead_submit",
+					props: {
+						...(input.posicao ? { position: input.posicao } : {}),
+						resultado: "registrado",
+					},
+				},
+				waitUntil,
+			);
+		}
 		// Nunca repassa IDs ou erros do Deskcomm ao cliente.
 		return response.status === 200 ? reply(200, true) : reply(502);
 	} catch {
