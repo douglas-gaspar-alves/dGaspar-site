@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import AgentFirstStack from "../components/AgentFirstStack.astro";
 
 interface Props {
   title: string;
@@ -22,8 +21,6 @@ interface Props {
   twitterImageAlt?: string;
   schemaKind?: string;
   noindex?: boolean;
-  /** Medição do navegador via AgentFirstStack — analytics, tags (GA4/Meta) e replay (padrão ligada). Páginas de pós-compra passam `false`. */
-  analytics?: boolean;
   umamiWebsiteId?: string;
   umamiScriptUrl?: string;
   recordSessions?: boolean;
@@ -49,7 +46,6 @@ const {
   twitterImageAlt,
   schemaKind,
   noindex = false,
-  analytics = true,
   umamiWebsiteId = "36cf8fb9-2e6f-4ecc-b785-09df016ab2de",
   umamiScriptUrl = "https://pepy.link/script.js",
   recordSessions = true,
@@ -119,7 +115,6 @@ const schemaJson = JSON.stringify(schemaData).replace(/</g, "\\u003c");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    {analytics && <AgentFirstStack />}
     <script is:inline defer src={umamiScriptUrl} data-website-id={umamiWebsiteId} data-domains={new URL(canonical).hostname} data-exclude-search="true" data-exclude-hash="true"></script>
     {recordSessions && <script is:inline defer src="https://pepy.link/recorder.js" data-website-id={umamiWebsiteId}></script>}
     <meta name="description" content={description} />

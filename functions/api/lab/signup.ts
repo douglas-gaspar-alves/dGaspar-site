@@ -1,10 +1,8 @@
 import { isSignupComplete, SIGNUP_SUCCESS_URL } from "../../../src/lib/lab-signup";
-import { sendAfsAnalyticsEvent } from "../../../src/lib/agentfirststack";
 
 interface SignupContext {
 	request: Request;
-	env: { FLUENT_COMMUNITY_WEBHOOK?: string; AGENTFIRSTSTACK_API_KEY?: string };
-	waitUntil?: (promise: Promise<unknown>) => void;
+	env: { FLUENT_COMMUNITY_WEBHOOK?: string };
 }
 
 const LIMIT = 8192;
@@ -13,7 +11,7 @@ const reply = (status: number) => Response.json(
 	{ status, headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" } },
 );
 
-export const onRequest = async ({ request, env, waitUntil }: SignupContext): Promise<Response> => {
+export const onRequest = async ({ request, env }: SignupContext): Promise<Response> => {
 	if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
 	const origin = new URL(request.url).origin;
 	if (request.headers.get("origin") !== origin) return reply(403);
@@ -49,13 +47,6 @@ export const onRequest = async ({ request, env, waitUntil }: SignupContext): Pro
 		} finally {
 			clearTimeout(timer);
 		}
-
-		// Conversão confirmada pelo servidor (o navegador só vê o submit).
-		sendAfsAnalyticsEvent(
-			env.AGENTFIRSTSTACK_API_KEY,
-			{ name: "lab_signup_complete", props: { form: "lab_free", plan: "curioso" } },
-			waitUntil,
-		);
 
 		return new Response(null, {
 			status: 303,

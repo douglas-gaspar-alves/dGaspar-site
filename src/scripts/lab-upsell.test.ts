@@ -10,7 +10,6 @@ describe("upsell pós-cadastro gratuito do LAB", () => {
 		const page = source("../pages/lab/upsell/index.astro");
 		expect(page).toContain('canonical="https://douglasgaspar.com/lab/upsell/"');
 		expect(page).toMatch(/\snoindex/);
-		expect(page).toContain('analytics={false}');
 		for (const component of ["LabHeader", "LabUpsell", "LabFooter"]) {
 			expect(page).toContain(`<${component}`);
 		}
